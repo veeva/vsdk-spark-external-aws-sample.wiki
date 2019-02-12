@@ -32,7 +32,7 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
     
 
 
-### **Vault to Vault Connection Setup**
+### **Vault to External Connection Setup**
 
 The *Connection* object is used to create records that define connections between different vaults or between a vault and an external system.
 
@@ -44,7 +44,7 @@ In this use case, we will create Vault to External records to link a *source* va
 2.  Choose the **Vault to External** connection type. Select **Continue**.
 3.  Enter **vSDK AWS Queue Sample API Gateway** in the **Name** field. 
 4.  Enter **vsdk_aws_queue_sample_api_gateway** in the **API Name** field. 
-5.  Enter your API Gateway Invoke URL in the **URL** field. This will be the value you were asked to record when creating the AWS API Gateway earlier and will look something like **https://12abcdefg2.execute-api.eu-west-2.amazonaws.com/demo**. Important - make sure **/message** is not included at the end of the URL.
+5.  Enter your API Gateway Invoke URL in the **URL** field. This will be the value you were asked to record when creating the AWS API Gateway earlier and will look something like `https://12abcdefg2.execute-api.eu-west-2.amazonaws.com/demo`. Important - make sure **/message** is not included at the end of the URL.
 6.  Select **Save**.
 
 The connection is now ready for use!
