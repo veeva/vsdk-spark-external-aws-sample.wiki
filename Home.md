@@ -38,44 +38,18 @@ The *Connection* object is used to create records that define connections betwee
 
 In this use case, we will create Vault to External records to link a *source* vault to an *external* system.
 
-#### First, in vault
+#### In vault
 
 1.  Log in and navigate to **Admin > Business Admin > Connections** and click **Create**
-2.  Choose the **Vault to Vault** connection type. Select **Continue**.
-3.  Enter **vSDK V2V Connection** in the **Name** field. 
-4.  Enter **vsdk_v2v_connection** in the **API Name** field. 
-5.  Enter your target vault's ID in the **Remote Vault Id** field. 
-6.  Select your vault owner as the **Authorized Connection User**.
-7.  Select **Save**.
-
-    <img src="uploads/d037cc1d54ae20cb7c65220d65bd5ff1/image.png"  label="workflowstep1" width="75%">
-
-8. From the **Actions** menu of the new connection record, select **Download Connection File**
-
-    *  This connection file is uploaded into the target vault to authorize a connection back to the source vault.
-    ![image](uploads/1aa751d2c121e275ffc55eb3742a84d9/image.png)
-
-
-#### Next, in the target vault
-
-1.  Log in and navigate to **Admin > Business Admin > Connections** and click **Create**
-2.  Choose the **Vault to Vault** connection type. Select **Continue**.
-3.  Enter **vSDK V2V Connection** in the **Name** field. 
-4.  Enter **vsdk_v2v_connection** in the **API Name** field. 
-5.  Select your vault owner as the **Authorized Connection User**.
+2.  Choose the **Vault to External** connection type. Select **Continue**.
+3.  Enter **vSDK AWS Queue Sample API Gateway** in the **Name** field. 
+4.  Enter **vsdk_aws_queue_sample_api_gateway** in the **API Name** field. 
+5.  Enter your API Gateway Invoke URL in the **URL** field. This will be the value you were asked to record when creating the AWS API Gateway earlier and will look something like **https://12abcdefg2.execute-api.eu-west-2.amazonaws.com/demo**. Important - make sure **/message** is not included at the end of the URL.
 6.  Select **Save**.
-7. From the **Actions** menu of the new connection record, select **Connect from File**
 
-    ![image](uploads/671e8c5a91f7da8f3e586c9edc10030d/image.png)
-8. At the prompt, select **Choose** and locate the connection file you downloaded from your source vault.
-9. Select **Continue**.
+The connection is now ready for use!
 
-After a successful upload of the connection file, the connections in both vaults should have a Lifecycle State of "Active" and the "Remote Vault Details" section should be populated.
-
-The connection between vaults is now validated and ready for use!
-
-
-### **Vault to Vault Package Import**
+### **Vault to External Package Import**
 
 The VPKs need to be deployed to your vault prior to debugging these use cases. 
 
