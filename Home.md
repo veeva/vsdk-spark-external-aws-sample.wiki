@@ -55,31 +55,21 @@ The VPKs need to be deployed to your vault prior to debugging these use cases.
 
 #### First, you need to download the project
 
-1.  Clone or download the sample Maven project [vSDK Spark Sample project](https://github.com/veeva/vsdk-spark-sample) from GitHub.
+1.  Clone or download the sample Maven project [vSDK Spark AWS External Sample project](https://github.com/veeva/vsdk-spark-external-aws-sample) from GitHub.
 2.  Run through the [Getting Started](https://developer.veevavault.com/sdk/#Getting_Started) guide to set up your deployment environment.
 
 
-#### Next, deploy the required code and components to your target vault
+#### Next, deploy the required code and components to your vault
 
-1.  In the **target** vault, log in and navigate to **Admin > Deployment > Inbound Packages** and click **Import**: 
+1.  In the vault, log in and navigate to **Admin > Deployment > Inbound Packages** and click **Import**: 
 
-    > Deploy Message Processor code:  Select the **\VaultToVault\deploy-vpk\target-vault\vsdk-v2v-target-code\vsdk-spark-sample-code.vpk** file.
+    > Deploy Message Processor code:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-code.vpk** file.
 
 2.  From the **Actions** menu, select **Review & Deploy**. Vault displays a list of all components in the package.  
 3.  Review the prompts to deploy the package. You will receive an email when the deployment is complete.
 4.  Repeat steps 1-3 for the vault components:
 
-    > Deploy vault components:  Select the **\VaultToVault\deploy-vpk\target-vault\vsdk-v2v-target-components\vsdk-v2v-target-components.vpk** file.
-
-
-#### Lastly, deploy the required components to your source vault
-
-1.  In the **source** vault, log in and navigate to **Admin > Deployment > Inbound Packages** and click **Import**: 
-
-    > Deploy vault components:  Select the **\VaultToVault\deploy-vpk\source-vault\vsdk-v2v-source-components\vsdk-v2v-source-components.vpk** file.
-
-2.  From the **Actions** menu, select **Review & Deploy**. Vault displays a list of all components in the package.  
-3.  Review the prompts to deploy the package. You will receive an email when the deployment is complete.
+    > Deploy vault components:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-components\vsdk-spark-external-aws-sample-components.vpk** file.
 
 Once the package has been deployed, you will want to review the configuration and understand the normal behavior so you can observe the effects of the sample trigger code.
 
