@@ -131,7 +131,13 @@ To see the project in action, configure the  [debugger](https://developer.veevav
 
 Once the project is in debug or deployed to vault:
 
-1.  Navigate to your  **Admin -> Business Admin -> vSDK Product** tab in your vault and  **Create** a new record:       
-2.  Enter any value in the  **Name** field and select a **Region**.
+1.  Navigate to your  **Admin -> Business Admin -> vSDK AWS Hire Purchase Quote** tab in your vault and  **Create** a new record:       
+2.  Enter any values in the fields 
+    *  **Forename** e.g. John 
+    *  **Surname** e.g. Smith 
+    *  **Item** e.g. Bicycle
+    *  **Social Security Number** e.g. 123456789
+    *  **Loan Amount** e.g. 2000
+    *  **Loan Period (Months)** e.g. 36
 3.  Click  **Save**.
-4.  While vault attempts to save the record, each of the trigger examples discussed in this wiki will execute in order.
+4.  While vault attempts to save the new record, the trigger example **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger** discussed in this wiki will execute.
