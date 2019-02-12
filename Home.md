@@ -132,7 +132,7 @@ To see the project in action, configure the  [debugger](https://developer.veevav
 Once the project is in debug or deployed to vault:
 
 1.  Navigate to your  **Admin -> Business Admin -> vSDK AWS Hire Purchase Quote** tab in your vault and  **Create** a new record:       
-2.  Enter any values in the fields 
+2.  Enter values in the following fields:
     *  **Forename** e.g. John 
     *  **Surname** e.g. Smith 
     *  **Item** e.g. Bicycle
