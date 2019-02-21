@@ -20,7 +20,7 @@ Prerequisites
 
 There are three main steps to setup this project for use.
 1.  Create AWS Application Services in the external system that will process the messages from vault.
-2.  Create *Connection* record in the source vault that links it to AWS.
+2.  [Create *Connection* record](.###-Run-the-Project) in the source vault that links it to AWS.
 4.  Import the vault packages to create necessary components and Spark Message Queues.
 
 The project contains a vault packages (VPK) in the "deploy-vpk" directory with the necessary Objects, Queues, and Vault Java SDK code. 
@@ -108,9 +108,9 @@ Once the project is in debug or deployed to vault:
     <img src="/uploads/bf02c1fee14bc00fa95d3fbb6098b59e/2019_02_21_10_42_27_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step2" width="90%">
 
 3.  Click  **Save**.
-4.  While vault saves the new record, the trigger example **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger** discussed in this wiki will execute. The **Approval Status** field will be updated as shown:
+4.  While vault saves the new record, the trigger example **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger** discussed in this wiki will execute. The **Approval Status** field will be updated to Pending Finance Approval
 
-    <img src="/uploads/8e932b34c8f5bebc193a4192b58d3025/2019_02_21_10_57_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step4" width="36%">
+    <img src="/uploads/8e932b34c8f5bebc193a4192b58d3025/2019_02_21_10_57_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step4" width="38%">
 
 
 
