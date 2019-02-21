@@ -60,3 +60,4 @@ public class vSdkAwsQueueSampleTrigger implements RecordTrigger {
 ```
 We can now start creating the `Message`.
 
+TBD - Add a sample Message Here
