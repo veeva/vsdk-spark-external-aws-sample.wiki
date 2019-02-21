@@ -1,4 +1,3 @@
-
 Vault Spark is a message queue system that allows developers to use the Vault Java SDK to send and receive messages from durable queue. It can be used to allow for loosely coupled, asynchronous integration within a vault, between different vaults, or between a vault and an external system. This page describes the example use cases of the integration between a vault and an external 3rd party system along with sample code, that you can use with your vault to step through the code in the Vault Java SDK Debugger.
 
 ## **Introduction**
@@ -95,12 +94,23 @@ To see the project in action, configure the  [debugger](https://developer.veevav
 
 Once the project is in debug or deployed to vault:
 
-1.  Navigate to your  **Admin -> Business Admin -> vSDK AWS Hire Purchase Quote** tab in your vault and  **Create** a new record:       
+1.  Navigate to your  **Admin -> Business Admin -> vSDK AWS Hire Purchase Quote** tab in your vault and  **Create** a new record:    
+
+    <img src="/uploads/a96d117a5b1dfa538e64d2157177f62c/2019_02_21_10_20_32_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step1" width="90%">
+   
 2.  Enter values in the following fields:
     *  **Forename** e.g. John 
     *  **Surname** e.g. Smith 
     *  **Item** e.g. Bicycle
     *  **Loan Amount** e.g. 2000
     *  **Loan Period (Months)** e.g. 36
+
+    <img src="/uploads/bf02c1fee14bc00fa95d3fbb6098b59e/2019_02_21_10_42_27_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step2" width="90%">
+
 3.  Click  **Save**.
-4.  While vault saves the new record, the trigger example **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger** discussed in this wiki will execute.
+4.  While vault saves the new record, the trigger example **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger** discussed in this wiki will execute. The **Approval Status** field will be updated as shown:
+
+    <img src="/uploads/8e932b34c8f5bebc193a4192b58d3025/2019_02_21_10_57_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step4" width="36%">
+
+
+
