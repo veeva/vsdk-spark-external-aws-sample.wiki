@@ -35,4 +35,18 @@ That completes the first part of the example. The second part will cover using a
 
 ## Part 2
 
+1.  Open the **vSDK AWS Hire Purchase Quote** record created in **part 1**.
+2.  Click the custom actions menu and select **Requote from AWS Finance**.
+
+    <img src="/uploads/756116a6b3d3ea32dc460e8e46037448/2019_02_21_12_21_11_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step2" width="90%">
+
+3.  Verify that the **Approval Status** field has been updated to Pending Finance Approval, by the trigger vSdkAwsQueueSampleTrigger. The **Approval Status** field will be updated to Pending Finance Approval.
+
+    <img src="/uploads/8e932b34c8f5bebc193a4192b58d3025/2019_02_21_10_57_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step3" width="38%">
+
+4.  Wait a moment then refresh the browser page
+5.  Verify the AWS finance application has generate a re-quote and provided details by populating the fields in the **AWS Finance Details** section. The interest rate will have changed from 15% to 12% and quote reference number will have been updated.
+
+    <img src="/uploads/ecaf7352c9acf2b2c1527f15c3a88903/2019_02_21_12_28_56_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step5" width="70%">
+
 That completes the sample project. Please refer to the wiki pages and code for more details about the project.
