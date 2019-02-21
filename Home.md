@@ -100,8 +100,7 @@ Once the project is in debug or deployed to vault:
     *  **Forename** e.g. John 
     *  **Surname** e.g. Smith 
     *  **Item** e.g. Bicycle
-    *  **Social Security Number** e.g. 123456789
     *  **Loan Amount** e.g. 2000
     *  **Loan Period (Months)** e.g. 36
 3.  Click  **Save**.
-4.  While vault attempts to save the new record, the trigger example **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger** discussed in this wiki will execute.
+4.  While vault saves the new record, the trigger example **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger** discussed in this wiki will execute.
