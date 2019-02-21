@@ -21,7 +21,7 @@ The **vsdk-spark-external-aws-sample** project contains an example of how to sen
 There are three main steps to setup this project for use.
 1.  [Create AWS Application Services](#create-aws-application-services) in the external system that will process the messages from vault.
 2.  [Create Connection](#create-connection) record in the source vault that links it to AWS.
-4.  [Import vault packages](#import-vault-packages) to create necessary components and Spark Message Queues.
+3.  [Import vault packages](#import-vault-packages) to create necessary components and Spark Message Queues.
 
 The project contains a vault packages (VPK) in the "deploy-vpk" directory with the necessary Objects, Queues, and Vault Java SDK code. 
 
@@ -85,34 +85,4 @@ Below is a rundown of the included components.
 ##### VAULT JAVA SDK - Records Actions
 
 -   **Requote from AWS Finance** (vSdkAwsQueueSampleAction.java)
-
----
-
-### Run the Project
-
-To see the project in action, configure the  [debugger](https://developer.veevavault.com/sdk/#Debug_Setup) and set breakpoints or  [deploy](https://developer.veevavault.com/sdk/#Deploy) the code to your vault.
-
-Once the project is in debug or deployed to vault:
-
-1.  Navigate to your  **Admin -> Business Admin -> vSDK AWS Hire Purchase Quote** tab in your vault and  **Create** a new record:    
-
-    <img src="/uploads/a96d117a5b1dfa538e64d2157177f62c/2019_02_21_10_20_32_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step1" width="90%">
-   
-2.  Enter values in the following fields:
-    *  **Forename** e.g. John 
-    *  **Surname** e.g. Smith 
-    *  **Item** e.g. Bicycle
-    *  **Loan Amount** e.g. 2000
-    *  **Loan Period (Months)** e.g. 36
-
-    <img src="/uploads/bf02c1fee14bc00fa95d3fbb6098b59e/2019_02_21_10_42_27_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step2" width="90%">
-
-3.  Click  **Save**.
-4.  While vault saves the new record, the trigger example **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger** discussed in this wiki will execute. The **Approval Status** field will be updated to Pending Finance Approval
-
-    <img src="/uploads/8e932b34c8f5bebc193a4192b58d3025/2019_02_21_10_57_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step4" width="38%">
-
-
-
-
 
