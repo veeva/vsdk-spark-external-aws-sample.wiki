@@ -4,7 +4,7 @@ To see the project in action, configure the  [debugger](https://developer.veevav
 
 There are two parts to this project: 
 * Create a AWS Hire Purchase quote record in vault. This triggers the AWS Finance application to generate a quote and use Vault's REST API's to update the quote details for the AWS Hire Purchase quote record in vault.
-* Get a re-quote for the same record from the previous part by calling the record action ****. As previously the Vault's REST API's are used by AWS to update the quote details.
+* Get a re-quote for the same record from the previous part by calling the record action **Requote from AWS Finance**. As previously the Vault's REST API's are used by AWS to update the quote details.
 
 ## Part 1
 
