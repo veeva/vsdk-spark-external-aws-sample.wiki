@@ -81,7 +81,7 @@ Below is a rundown of the included components.
 
 ##### VAULT JAVA SDK - Records Triggers
 
--   **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger - FOR UPDATE** (vSdkAwsQueueSampleTrigger.java)
+-   **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger - AFTER INSERT** (vSdkAwsQueueSampleTrigger.java)
 
 ##### VAULT JAVA SDK - Records Actions
 
