@@ -29,7 +29,7 @@ There are two parts to this project:
 5.  Wait a moment then refresh the browser page
 6.  Verify the AWS finance application has generate a quote and provided details by populating the fields in the **AWS Finance Details** section.
 
-    <img src="/uploads/8e932b34c8f5bebc193a4192b58d3025/2019_02_21_10_57_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step4" width="38%">
+    <img src="/uploads/e9f165b2652deeddc42d676c267d1820/2019_02_21_12_13_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step4" width="70%">
 
 That completes the first part of the example. The second part will cover using a record action to get a re-quote.
 
