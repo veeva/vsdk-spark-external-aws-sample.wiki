@@ -1,5 +1,3 @@
-# Run the Project
-
 To see the project in action, configure the  [debugger](https://developer.veevavault.com/sdk/#Debug_Setup) and set breakpoints or  [deploy](https://developer.veevavault.com/sdk/#Deploy) the code to your vault. Once the project is in debug or deployed to vault, you can run the project.
 
 There are two parts to this project: 
