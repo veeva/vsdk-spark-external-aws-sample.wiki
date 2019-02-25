@@ -8,7 +8,9 @@ For full details on the interfaces and methods used, please review the [Javadocs
 
 This integration is made up of the following components:
 
-
+1.  [Create AWS Application Services](../home) in the external system that will process the messages from vault.
+2.  [Create Connection](#create-connection) record in the source vault that links it to AWS.
+3.  [Import vault packages](#import-vault-packages) to create necessary components and Spark Message Queues.
 
 ### Component Architecture
 
