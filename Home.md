@@ -49,7 +49,7 @@ In this use case, we will create Vault to External records to link a *source* va
 
 1.  Log in and navigate to **Admin > Business Admin > Connections** and click **Create**
 2.  Choose the **Vault to External** connection type. Select **Continue**.
-3.  Enter **vSDK AWS Queue Sample API Gateway** in the **Name** field. 
+3.  Enter **AWS Queue Sample API Gateway** in the **Name** field. 
 4.  Enter **vsdk_aws_queue_sample_api_gateway** in the **API Name** field. 
 5.  Enter your API Gateway Invoke URL in the **URL** field. This will be the value you were asked to record when creating the AWS API Gateway earlier and will look something like `https://12abcdefg2.execute-api.eu-west-2.amazonaws.com/demo`. Important - make sure **/message** is not included at the end of the URL.
 6.  Select **Save**.
@@ -84,13 +84,17 @@ Below is a rundown of the included components.
 
 ##### Objects
 
--   **vSDK AWS Hire Purchase Quote** (vsdk_aws_hire_purchase_quote__c)
+-   **Loan approval** (vsdk_loan_approval__c)
+
+##### Queues
+
+-   **AWS Sample Queue** (vsdk_aws_queue_sample__c)
 
 ##### VAULT JAVA SDK - Records Triggers
 
--   **com.veeva.vault.custom.triggers.vSdkAwsQueueSampleTrigger - AFTER INSERT** (vSdkAwsQueueSampleTrigger.java)
+-   **com.veeva.vault.custom.triggers.vSdkSparkExternalAwsSampleTrigger - AFTER INSERT** (vSdkAwsQueueSampleTrigger.java)
 
 ##### VAULT JAVA SDK - Records Actions
 
--   **Requote from AWS Finance** (vSdkAwsQueueSampleAction.java)
+-   **Loan re-quote** (vSdkSparkExternalAwsSampleAction.java)
 
