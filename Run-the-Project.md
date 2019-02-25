@@ -44,7 +44,6 @@ That completes the first part of the example. The second part will cover using a
 
 4.  Wait a moment then refresh the browser page
 5.  Verify the AWS finance application has generate a re-quote and provided details by populating the fields in the **AWS Finance Details** section. The interest rate will have changed from 15% to 12% and quote reference number will have been updated.
-
-    </uploads/a613947511a43636cc95e64f1e78f195/2019_02_25_15_39_19_Veeva_Vault_Admin_Loan_Approvals.png"  label="step5" width="70%">
+    <img src="/uploads/a613947511a43636cc95e64f1e78f195/2019_02_25_15_39_19_Veeva_Vault_Admin_Loan_Approvals.png"  label="step5" width="70%">
 
 That completes the sample project. Please refer to the wiki pages and code for more details about the project.
