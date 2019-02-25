@@ -71,7 +71,6 @@ The below code shows how to initialize a `Message` and `QueueService` object aga
 
 `sessionId` is a special attribute which represents the current users **Vault Session**, which can be used to make REST API calls back to the Vault from within the target application. This is called using the method `.setAttributeWithToken`. All other attribute are set using the method `.setAttribute`. Up to 10 attributes can be set within a Spark Message.
 
-
 ```java 
     // Move to the Spark Queue AFTER the record has successfully been inserted.
     public void moveMessagesToQueue(String queueName, String connectionName, String objectName, String recordEvent, List vaultIds) {
@@ -92,11 +91,61 @@ The below code shows how to initialize a `Message` and `QueueService` object aga
 
 ```
 
+After the message is added to the outbound queue `vsdk_aws_queue_sample__c`, the sample code checks to see if it was successful or not.
+
+*  On failure, the code will update the incoming record with an `approval_status__c` value of `send_for_approval_failed__c`.
+*  On success, the code will and update the record with an `approval_status__c` value of `pending_loan_approval__c`.
+
+Should a subsequent error occurs when saving the record change, an 'OPERATION_NOT_ALLOWED' error will be raise to the user through the Vault UI.
+
 ```java 
+        ...
 
+        //Check that the message queue successfully processed the message.
+        //If it's successful, change the `approval_status__c` flag to 'pending_loan_approval__c'.
+        //If there is an error, change the `approval_status__c` flag to 'send_for_approval_failed__c'.
+        if (response.getError() != null) {
+            logService.info("ERROR Queuing Failed: " + response.getError().getMessage());
 
+            for (Object vaultId : vaultIds) {
+                Record recordUpdate = recordService.newRecordWithId(objectName, vaultId.toString());
+                recordUpdate.setValue("approval_status__c", VaultCollections.asList("send_for_approval_failed__c"));
+                recordList.add(recordUpdate);
+            }
+        }
+        else {
+            for (Object vaultId : vaultIds) {
+                Record recordUpdate = recordService.newRecordWithId(objectName, vaultId.toString());
+                recordUpdate.setValue("approval_status__c", VaultCollections.asList("pending_loan_approval__c"));
+                recordList.add(recordUpdate);
+            }
+        }
+
+        //If a subsequent error occurs save the record change, raise an 'OPERATION_NOT_ALLOWED'
+        //error through the Vault UI.
+        if (recordList.size() > 0) {
+            recordService.batchSaveRecords(recordList)
+                .onErrors(batchOperationErrors -> {
+
+                    //Iterate over the caught errors.
+                    //The BatchOperation.onErrors() returns a list of BatchOperationErrors.
+                    //The list can then be traversed to retrieve a single BatchOperationError and
+                    //then extract an **ErrorResult** with BatchOperationError.getError().
+                    batchOperationErrors.stream().findFirst().ifPresent(error -> {
+                        String errMsg = error.getError().getMessage();
+                        int errPosition = error.getInputPosition();
+                        String name = recordList.get(errPosition).getValue("name__v", ValueType.STRING) + " " +
+                                      recordList.get(errPosition).getValue("surname__c", ValueType.STRING);
+                        throw new RollbackException("OPERATION_NOT_ALLOWED", "Unable to create '" +
+                                recordList.get(errPosition).getObjectName() + "' record: '" +
+                                name + "' because of '" + errMsg + "'.");
+                    });
+                })
+                .execute();
+        }
+
+        ...
 
 ```
 
-
-TBD - Add a sample Message Here
+The Spark Message is now in route from the vault's outbound queue to the external AWS systems inbound SQS queue.
