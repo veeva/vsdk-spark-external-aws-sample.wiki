@@ -156,7 +156,7 @@ The Spark Message is now in route from the vault's outbound queue to the externa
 
 ### Step 2
 
-When the record action is called for an existing `Loan approval` object records, the [vSdkSparkExternalAwsSampleAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSdkSparkExternalAwsSampleAction.java) action demonstrates a Vault to External messaging queue, as an alternative to the vSdkSparkExternalAwsSampleTrigger trigger demonstrated in [Step 1](./step-1). It parses through record action calls to create a `Message` object with details from the record. 
+When the record action is called for an existing `Loan approval` object records, the [vSdkSparkExternalAwsSampleAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSdkSparkExternalAwsSampleAction.java) action demonstrates a Vault to External messaging queue, as an alternative to the vSdkSparkExternalAwsSampleTrigger trigger demonstrated in [Step 1](#step-1). It parses through record action calls to create a `Message` object with details from the record. 
 
 It also adds the current users `Vault Session Id` to the `Message` which can be used by the external system to make calls back to Vault via the REST API. This `Message` is then added to an outbound vault queue via the `QueueService`.
 
@@ -210,5 +210,5 @@ public class vSdkSparkExternalAwsSampleAction implements RecordAction {
 }
 ```
 
-Once in the `moveMessagesToQueue` method, the Spark Message is constructed and put into the queue in exactly the same way as with the [record trigger example](./spark-messages-session-id) and the Outbound Queue) in step 1.
+Once in the `moveMessagesToQueue` method, the Spark Message is constructed and put into the queue in exactly the same way as with the [record trigger example](#spark-messages-session-id) and the Outbound Queue) in step 1.
 
