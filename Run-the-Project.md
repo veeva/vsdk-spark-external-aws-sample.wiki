@@ -2,13 +2,13 @@ To see the project in action, configure the  [debugger](https://developer.veevav
 
 There are two parts to this project: 
 * Create a AWS Hire Purchase quote record in vault. This triggers the AWS Finance application to generate a quote and use Vault's REST API's to update the quote details for the AWS Hire Purchase quote record in vault.
-* Get a re-quote for the same record from the previous part by calling the record action **Requote from AWS Finance**. As previously the Vault's REST API's are used by AWS to update the quote details.
+* Get a re-quote for the same record from the previous part by calling the record action **Loan re-quote**. As previously the Vault's REST API's are used by AWS to update the quote details.
 
 ## Part 1
 
-1.  Navigate to your  **Admin -> Business Admin -> vSDK AWS Hire Purchase Quote** tab in your vault and  **Create** a new record:    
+1.  Navigate to your  **Admin -> Business Admin -> Loan Approvals** tab in your vault and  **Create** a new record:    
 
-    <img src="/uploads/a96d117a5b1dfa538e64d2157177f62c/2019_02_21_10_20_32_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step1" width="90%">
+    <img src="/uploads/b0ffd90fb3f9ed085f2ca27a725f319d/2019_02_25_15_26_29_Veeva_Vault_Admin_Loan_Approvals.png"  label="step1" width="90%">
    
 2.  Enter values in the following fields:
     *  **Forename** e.g. John 
@@ -17,7 +17,7 @@ There are two parts to this project:
     *  **Loan Amount** e.g. 2000
     *  **Loan Period (Months)** e.g. 36
 
-    <img src="/uploads/bf02c1fee14bc00fa95d3fbb6098b59e/2019_02_21_10_42_27_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step2" width="90%">
+    <img src="/uploads/c743964a5118f170ad9ae839d36eeb61/2019_02_25_15_33_05_Veeva_Vault_Admin_Loan_Approvals.png"  label="step2" width="90%">
 
 3.  Click  **Save**.
 4.  Verify that the **Approval Status** field has been updated to Pending Finance Approval, by the trigger vSdkAwsQueueSampleTrigger. The **Approval Status** field will be updated to Pending Finance Approval.
@@ -27,7 +27,7 @@ There are two parts to this project:
 5.  Wait a moment then refresh the browser page
 6.  Verify the AWS finance application has generate a quote and provided details by populating the fields in the **AWS Finance Details** section.
 
-    <img src="/uploads/e9f165b2652deeddc42d676c267d1820/2019_02_21_12_13_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step4" width="70%">
+    <img src="/uploads/50a1206ed053761d2390f71ed86577c4/2019_02_25_15_35_54_Veeva_Vault_Admin_Loan_Approvals.png"  label="step4" width="70%">
 
 That completes the first part of the example. The second part will cover using a record action to get a re-quote.
 
@@ -36,7 +36,7 @@ That completes the first part of the example. The second part will cover using a
 1.  Open the **vSDK AWS Hire Purchase Quote** record created in **part 1**.
 2.  Click the custom actions menu and select **Requote from AWS Finance**.
 
-    <img src="/uploads/756116a6b3d3ea32dc460e8e46037448/2019_02_21_12_21_11_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step2" width="90%">
+    <img src="/uploads/565490de0d5d36f94b3d2f2b91c74189/2019_02_25_15_38_18_Veeva_Vault_Admin_Loan_Approvals.png"  label="step2" width="90%">
 
 3.  Verify that the **Approval Status** field has been updated to Pending Finance Approval, by the trigger vSdkAwsQueueSampleTrigger. The **Approval Status** field will be updated to Pending Finance Approval.
 
@@ -45,6 +45,6 @@ That completes the first part of the example. The second part will cover using a
 4.  Wait a moment then refresh the browser page
 5.  Verify the AWS finance application has generate a re-quote and provided details by populating the fields in the **AWS Finance Details** section. The interest rate will have changed from 15% to 12% and quote reference number will have been updated.
 
-    <img src="/uploads/ecaf7352c9acf2b2c1527f15c3a88903/2019_02_21_12_28_56_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step5" width="70%">
+    </uploads/a613947511a43636cc95e64f1e78f195/2019_02_25_15_39_19_Veeva_Vault_Admin_Loan_Approvals.png"  label="step5" width="70%">
 
 That completes the sample project. Please refer to the wiki pages and code for more details about the project.
