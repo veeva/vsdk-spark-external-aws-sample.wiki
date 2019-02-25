@@ -19,6 +19,8 @@ A user needs to request a loan for an item, which is done within Vault with the 
 
 Subsequent loan approval requests can be made for the same item via a **Loan re-quote** record action.
 
+<img src="/uploads/860b01bf3cc8d87ff1ebe9b55914af16/2019_02_25_16_19_59_FlowChart.docx_Word.png"  label="loanapproval" width="90%">
+
 ### General Guidelines
 
 ## **Vault to External Setup**
