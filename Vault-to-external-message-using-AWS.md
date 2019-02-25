@@ -1,8 +1,12 @@
-In a Vault to External integration scenario, Vault Spark allows developers to use the Vault Java SDK to send from a vault to an external system that is able to receive messages. The external system can then make calls back to Vault using the [REST API](https://developer.veevavault.com/docs/#rest-api).
+In a Vault to External integration scenario, Vault Spark messaging allows developers to use the Vault Java SDK to send messages from a vault to an external system's inbound queue for processing. 
 
-The Vault Java SDK `QueueService` and `Message` interfaces are used to implement this functionality.
+The Vault Java SDK `QueueService` and `Message` interfaces are used to implement the sending of messages from within vault.
 
 For full details on the interfaces and methods used, please review the [Javadocs](https://repo.veevavault.com/).
+
+The external system will then receive the messages via a gateway from where it must first validate the message has definitely come from Vault, before adding it to it's own inbound message processing queue. 
+
+During message processing the external system can then make calls back to Vault using the [REST API](https://developer.veevavault.com/docs/#rest-api) to retrieve additional information from Vault and make any subsequent data updates.
 
 ## Code Logic
 
@@ -149,3 +153,6 @@ Should a subsequent error occurs when saving the record change, an 'OPERATION_NO
 ```
 
 The Spark Message is now in route from the vault's outbound queue to the external AWS systems inbound SQS queue.
+
+### Step 2
+
