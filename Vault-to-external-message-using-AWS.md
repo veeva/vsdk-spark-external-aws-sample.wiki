@@ -210,5 +210,7 @@ public class vSdkSparkExternalAwsSampleAction implements RecordAction {
 }
 ```
 
-Once in the `moveMessagesToQueue` method, the Spark Message is constructed and put into the queue in exactly the same way as with the [record trigger example](#spark-messages-session-id) and the Outbound Queue) in step 1.
+Once in the `moveMessagesToQueue` method, the Spark Message is constructed and put into Vault's outbound queue ready for sending to the external AWS systems inbound SQS queue, in exactly the same way as with the [record trigger example](#spark-messages-session-id-and-the-outbound-queue) in step 1.
+
+
 
