@@ -12,7 +12,7 @@ During message processing the external system can then make calls back to Vault 
 
 ### Integration Components
 
-<img src="/uploads/8935db5b3abf93d52f54c6102ac3cb30/2019_02_25_15_40_27_Flow_Chart.png"  label="TriggerDataFlow" width="90%">
+<img src="/uploads/7b30914c305dfb06b9e80d55156b7413/2019_02_25_19_14_45_FlowChart.docx_Word.png"  label="TriggerDataFlow" width="90%">
 
 ### Step 1
 
