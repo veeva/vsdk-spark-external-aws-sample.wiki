@@ -1,4 +1,4 @@
-In a Vault to External integration scenario, Vault Spark allows developers to use the Vault Java SDK to send from a vault to an external system that is able to receive messages. The external system can then make calls back to Vault using the [REST API](https://developer.veevavault.com/docs/#rest-api).
+In a Vault to External integration scenario, Vault Spark allows developers to use the Vault Java SDK to send from a vault to an external system that is able to receive messages for processing. The external system can then make calls back to Vault using the [REST API](https://developer.veevavault.com/docs/#rest-api) to retrieve additional information from Vault and make any subsequent data updates.
 
 The Vault Java SDK `QueueService` and `Message` interfaces are used to implement this functionality.
 
