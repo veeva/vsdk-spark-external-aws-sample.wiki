@@ -8,7 +8,7 @@ For full details on the interfaces and methods used, please review the [Javadocs
 
 ### Integration Components
 
-<img src="/uploads/bdce35dd34fcaf80047e17219fc296ed/2019_02_25_15_40_27_Flow_Chart.png"  label="TriggerDataFlow" width="90%">
+<img src="/uploads/8935db5b3abf93d52f54c6102ac3cb30/2019_02_25_15_40_27_Flow_Chart.png"  label="TriggerDataFlow" width="90%">
 
 ### Step 1
 
