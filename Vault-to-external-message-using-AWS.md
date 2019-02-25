@@ -8,7 +8,7 @@ For full details on the interfaces and methods used, please review the [Javadocs
 
 ### Integration Components
 
-<img src="/uploads/0010affb6b1e56981281c61504f82de4/AwsSampleTriggerFlow.png"  label="TriggerDataFlow" width="90%">
+<img src="/uploads/bdce35dd34fcaf80047e17219fc296ed/2019_02_25_15_40_27_Flow_Chart.png"  label="TriggerDataFlow" width="90%">
 
 ### Step 1
 
