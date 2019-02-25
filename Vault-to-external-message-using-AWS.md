@@ -12,11 +12,11 @@ For full details on the interfaces and methods used, please review the [Javadocs
 
 ### Step 1
 
-When new records are added to the object `vSDK AWS Hire Purchase Quote`, the [vSdkAwsQueueSampleTrigger](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/triggers/vSdkAwsQueueSampleTrigger.java) trigger demonstrates a Vault to External messaging queue. It parses through new inserts to create a `Message` object with details from the record. It also adds the current users `Vault Session Id` to the `Message` which can be used by the external system to make calls back to Vault via the REST API. This `Message` is then added to an outbound vault queue via the `QueueService`.
+When new records are added to the object `Loan approval`, the [vSdkAwsQueueSampleTrigger](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/triggers/vSdkSparkExternalAwsSampleTrigger.java) trigger demonstrates a Vault to External messaging queue. It parses through new inserts to create a `Message` object with details from the record. It also adds the current users `Vault Session Id` to the `Message` which can be used by the external system to make calls back to Vault via the REST API. This `Message` is then added to an outbound vault queue via the `QueueService`.
 
 #### Parsing the Incoming Data
 
-First, we need to prepare the Spark Messages based on the incoming data. In our example, we only handle inserts for _vSDK AWS Hire Purchase Quote_ records. This is indicated in the `@RecordTriggerInfo` command where the `object` and `events` are specified.
+First, we need to prepare the Spark Messages based on the incoming data. In our example, we only handle inserts for _Loan Approval_ records. This is indicated in the `@RecordTriggerInfo` command where the `object` and `events` are specified.
 
 Since the Spark Messages are meant to be lightweight - each message item can only be a length 100 and you can only have 500 items per message - we have to extract the record `ID` from the insert and limit each message. The IDs are added to a Map in batches of 500 and then passed to the `moveMessagesToQueue` method. 
 
@@ -58,6 +58,45 @@ public class vSdkAwsQueueSampleTrigger implements RecordTrigger {
 
 }
 ```
-We can now start creating the `Message`.
+
+##### Spark Messages, Session ID and the Outbound Queue
+
+Once in the `moveMessagesToQueue` method, the Spark Message is constructed and put into the queue. 
+
+The Queue, Connection and Object parameters passed into the method dictate where Spark Messages will be delivered to. The outbound `vsdk_aws_queue_sample__c` queue is configured to use the `vsdk_aws_queue_sample_api_gateway` connection that is connected to your external AWS finance application.
+
+When a `Message` are added to the `vsdk_aws_queue_sample__c`, they will be forwarded to the queue connections that are defined on the queue; therefore, the messages will be delivered to the AWS systems inbound SQS queue for processing.
+
+The below code shows how to initialize a `Message` and `QueueService` object against the `vsdk_aws_queue_sample__c` outbound queue. The attributes `object`, `event` and `sessionId` are used when processing the message in AWS. 
+
+`sessionId` is a special attribute which represents the current users **Vault Session**, which can be used to make REST API calls back to the Vault from within the target application. This is called using the method `.setAttributeWithToken`. All other attribute are set using the method `.setAttribute`. Up to 10 attributes can be set within a Spark Message.
+
+
+```java 
+    // Move to the Spark Queue AFTER the record has successfully been inserted.
+    public void moveMessagesToQueue(String queueName, String connectionName, String objectName, String recordEvent, List vaultIds) {
+
+        QueueService queueService = ServiceLocator.locate(QueueService.class);
+        LogService logService = ServiceLocator.locate(LogService.class);
+        RecordService recordService = ServiceLocator.locate(RecordService.class);
+        List<Record> recordList = VaultCollections.newList();
+        Message message = queueService.newMessage(queueName)
+                .setAttribute("object", objectName)
+                .setAttribute("event", recordEvent)
+                .setAttributeWithToken("sessionId", "${Session.SessionId}")
+                .setMessageItems(vaultIds)
+                .appendPath(connectionName, "/message");
+        PutMessageResponse response = queueService.putMessage(message);
+        ...
+    }
+
+```
+
+```java 
+
+
+
+```
+
 
 TBD - Add a sample Message Here
