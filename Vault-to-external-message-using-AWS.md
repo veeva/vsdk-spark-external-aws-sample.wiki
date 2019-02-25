@@ -152,7 +152,7 @@ Should a subsequent error occurs when saving the record change, an 'OPERATION_NO
 
 ```
 
-The Spark Message is now in route from the vault's outbound queue to the external AWS systems inbound SQS queue.
+The Spark Message is now on route from the vault's outbound queue to the external AWS systems inbound SQS queue, via the AWS API Gateway as described in [step 3](#step-3).
 
 ### Step 2
 
@@ -212,5 +212,6 @@ public class vSdkSparkExternalAwsSampleAction implements RecordAction {
 
 Once in the `moveMessagesToQueue` method, the Spark Message is constructed and put into Vault's outbound queue ready for sending to the external AWS systems inbound SQS queue, in exactly the same way as with the [record trigger example](#spark-messages-session-id-and-the-outbound-queue) in step 1.
 
+### Step 3
 
 
