@@ -45,10 +45,6 @@ TBD
 
 TBD
 
-#### Create API Gateway **vsdk-spark-sample-external-queue**
-
-TBD
-
 #### Retrieve Vault PEM file for signature verification
 
 TBD
@@ -61,7 +57,47 @@ TBD
 
 TBD
 
+#### Create API Gateway **vsdk-spark-sample-external-queue**
 
+1.  In the [API Gateway console](https://console.aws.amazon.com/apigateway/), click **Create API**.
+2.  Select the protocol **REST** and **New API**. For API name, enter **vSdkSparkSampleAPIGateway**, and then choose Create API.
+3.   Select **Resources** in the navigation pane, open the **Actions** menu, and then choose **Create Resource**. 
+4.  For Resource Name, enter **message**, and then choose **Create Resource**.
+5.  Open **Actions**, and then choose **Create Method**.
+6.  From the drop-down menu under **/message**, choose **POST**, and then choose (click) the check mark.
+7.  Configure your integration point:
+    For **Integration type**, choose Lambda Function.
+    For **Lambda Region**, choose your Region.
+    For **Lambda Function**, enter **vsdkSparkSampleValidateAndEnqueueMessage**.
+    For **User Default Timeout**, choose (click) the check mark.
+8.  Select **Save**. 
+9.  On the message **Add Permission to Lambda Function** click **OK**.
+10.  Select **Integration Request**.
+11.  Scroll to the bottom of the page and expand **Mapping Templates**.
+12.  Click **Add mapping template**.
+13.  For **Content-Type**, enter **application/json**, and then choose (click) the check mark.
+14.  On the message **Change passthrough behavior**, click **Yes, secure this integration**.
+15.  Paste the following code into the template body.
+
+{
+    "method": "$context.httpMethod",
+    "body" : $input.json('$'),
+    "headers": {
+        #foreach($param in $input.params().header.keySet())
+        "$param": "$util.escapeJavaScript($input.params().header.get($param))"
+        #if($foreach.hasNext),#end
+        #end
+    }
+}
+
+16.  Select **Save**. 
+17.  From the **Actions menu**, choose **Deploy API**.
+18.  For Resource Name, enter HeadersResource, and then choose Create Resource.
+19.  For Deployment stage, choose **[New Stage]**, and then enter a Stage name **demo**.
+20.  Choose **Deploy**. 
+21.  Record the URL displayed next to **Invoke URL** at the top of the Stage Editor, as this will be needed later in configuring Vault in the step [Create Connection](#create-connection).
+
+The creation of API Gateway **vsdk-spark-sample-external-queue** is now complete.
 
 ### **Create Connection**
 
@@ -69,7 +105,7 @@ The *Connection* object is used to create records that define connections betwee
 
 In this use case, we will create Vault to External records to link a *source* vault to an *external* system.
 
-#### In vault
+##### In vault
 
 1.  Log in and navigate to **Admin > Business Admin > Connections** and click **Create**
 2.  Choose the **Vault to External** connection type. Select **Continue**.
@@ -84,13 +120,13 @@ The connection is now ready for use!
 
 The VPKs need to be deployed to your vault prior to debugging these use cases. 
 
-#### First, you need to download the project
+##### First, you need to download the project
 
 1.  Clone or download the sample Maven project [vSDK Spark AWS External Sample project](https://github.com/veeva/vsdk-spark-external-aws-sample) from GitHub.
 2.  Run through the [Getting Started](https://developer.veevavault.com/sdk/#Getting_Started) guide to set up your deployment environment.
 
 
-#### Next, deploy the required code and components to your vault
+##### Next, deploy the required code and components to your vault
 
 1.  In the vault, log in and navigate to **Admin > Deployment > Inbound Packages** and click **Import**: 
 
@@ -106,19 +142,19 @@ Once the package has been deployed, you will want to review the configuration an
 
 Below is a rundown of the included components.
 
-##### Objects
+###### Objects
 
 -   **Loan approval** (vsdk_loan_approval__c)
 
-##### Queues
+###### Queues
 
 -   **AWS Sample Queue** (vsdk_aws_queue_sample__c)
 
-##### VAULT JAVA SDK - Records Triggers
+###### VAULT JAVA SDK - Records Triggers
 
 -   **com.veeva.vault.custom.triggers.vSdkSparkExternalAwsSampleTrigger - AFTER INSERT** (vSdkAwsQueueSampleTrigger.java)
 
-##### VAULT JAVA SDK - Records Actions
+###### VAULT JAVA SDK - Records Actions
 
 -   **Loan re-quote** (vSdkSparkExternalAwsSampleAction.java)
 
