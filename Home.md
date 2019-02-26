@@ -49,7 +49,7 @@ TBD
     *  For **Region**, choose your Region.
     *  For **type of queue**, choose **Standard Queue**.
 3.  Select **Quick-Create Queue**. 
-4.   With the **vsdk-spark-sample-external-queue** SQS queue selected, select the **Permissions** tab. 
+4.  With the **vsdk-spark-sample-external-queue** SQS queue selected, select the **Permissions** tab. 
 5.  Click **Add a permission**. 
 6.  Configure the permissions:
     *  For **Effect**, check **Allow**.
@@ -60,6 +60,9 @@ TBD
         *  **ReceiveMessage**
         *  **SendMessage**
 7.  Select **Add Permission**. 
+8.  With the **vsdk-spark-sample-external-queue** SQS queue selected, select the **Details** tab. 
+9.  Record the **URL** displayed in the **Details** tab, as this will be needed later in configuring AWS in the step [Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**](#create-lambda-function-vsdksparksamplevalidateandenqueuemessage).
+
 
 #### Retrieve Vault *PEM file** for signature verification
 
