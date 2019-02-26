@@ -123,7 +123,7 @@ TBD
     *  **Key:** **CLIENT_ID**; **Value:** **vsdk-sparksample-aws-process-message**. 
     *  **Key:** **VAULT_API_BURST_LIMIT_CUTOFF**; **Value:** **200**. 
     *  **Key:** **VAULT_VQL_PAGE_LIMIT**; **Value:** **500**. 
-    *  **Key:** **VAULT_REST_API_BASE_URL**; **Value:** **https://**<YourVault>**/api/v18.3/**. 
+    *  **Key:** **VAULT_REST_API_BASE_URL**; **Value:** **https://**{YourVault}**/api/v18.3/**. 
     *  **Key:** **VAULT_USER**; **Value:** Your Vault Integration service account's username. 
     *  **Key:** **VAULT_PASSWORD**; **Value:** Your Vault Integration service account's password. 
 9.  Scroll down to the **Basic settings** section and set the **Timeout** to **0 mins** and **30 sec**.
