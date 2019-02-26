@@ -194,5 +194,5 @@ Below is a rundown of the included components.
 
 ## **Next Steps**
 
-    * 
-    * Now the Vault-to-External project setup has been completed in both AWS and Vault the next step is to [run the project](./run-the-project)
+* [Code logic](./vault-to-external-message-using-aws) provides a detailed understanding of how the sample components work.
+* [run the project](./run-the-project) provides details of how to run the project.
