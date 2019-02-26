@@ -80,7 +80,6 @@ TBD
 15.  Paste the following code into the template body.
 
 ```
-
 {
     "method": "$context.httpMethod",
     "body" : $input.json('$'),
