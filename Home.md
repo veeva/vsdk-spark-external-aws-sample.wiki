@@ -194,5 +194,5 @@ Below is a rundown of the included components.
 
 ## **Next Steps**
 
+* [Run the project](./run-the-project) provides details of how to run the project.
 * [Code logic](./vault-to-external-message-using-aws) provides a detailed understanding of how the sample components work.
-* [run the project](./run-the-project) provides details of how to run the project.
