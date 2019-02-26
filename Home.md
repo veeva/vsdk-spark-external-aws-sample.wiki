@@ -192,3 +192,6 @@ Below is a rundown of the included components.
 
 -   **Loan re-quote** (vSdkSparkExternalAwsSampleAction.java)
 
+## **Run the Project**
+
+Now the Vault-to-External project setup has been completed in both AWS and Vault the next step is to [run the project](./run-the-project)
