@@ -79,6 +79,8 @@ TBD
 14.  On the message **Change passthrough behavior**, click **Yes, secure this integration**.
 15.  Paste the following code into the template body.
 
+```
+
 {
     "method": "$context.httpMethod",
     "body" : $input.json('$'),
@@ -89,6 +91,8 @@ TBD
         #end
     }
 }
+
+```
 
 16.  Select **Save**. 
 17.  From the **Actions menu**, choose **Deploy API**.
