@@ -60,24 +60,28 @@ TBD
 #### Create API Gateway **vsdk-spark-sample-external-queue**
 
 1.  In the [API Gateway console](https://console.aws.amazon.com/apigateway/), click **Create API**.
-2.  Select the protocol **REST** and **New API**. For API name, enter **vSdkSparkSampleAPIGateway**, and then choose Create API.
-3.   Select **Resources** in the navigation pane, open the **Actions** menu, and then choose **Create Resource**. 
-4.  For Resource Name, enter **message**, and then choose **Create Resource**.
-5.  Open **Actions**, and then choose **Create Method**.
-6.  From the drop-down menu under **/message**, choose **POST**, and then choose (click) the check mark.
-7.  Configure your integration point:
-    For **Integration type**, choose Lambda Function.
-    For **Lambda Region**, choose your Region.
-    For **Lambda Function**, enter **vsdkSparkSampleValidateAndEnqueueMessage**.
-    For **User Default Timeout**, choose (click) the check mark.
-8.  Select **Save**. 
-9.  On the message **Add Permission to Lambda Function** click **OK**.
-10.  Select **Integration Request**.
-11.  Scroll to the bottom of the page and expand **Mapping Templates**.
-12.  Click **Add mapping template**.
-13.  For **Content-Type**, enter **application/json**, and then choose (click) the check mark.
-14.  On the message **Change passthrough behavior**, click **Yes, secure this integration**.
-15.  Paste the following code into the template body.
+2.  Configure the integration point:
+    *  For **protocal**, choose **REST**.
+    *  For type, choose **New API**.
+    *  For **API name**, enter **vSdkSparkSampleAPIGateway**.
+3.  Select **Create API**.
+4.   Select **Resources** in the navigation pane, open the **Actions** menu, and then choose **Create Resource**. 
+5.  For Resource Name, enter **message**, and then choose **Create Resource**.
+6.  Open **Actions**, and then choose **Create Method**.
+7.  From the drop-down menu under **/message**, choose **POST**, and then choose (click) the check mark.
+8.  Configure the integration point:
+    *  For **Integration type**, choose **Lambda Function**.
+    *  For **Lambda Region**, choose your Region.
+    *  For **Lambda Function**, enter **vsdkSparkSampleValidateAndEnqueueMessage**.
+    *  For **User Default Timeout**, choose (click) the check mark.
+9.  Select **Save**. 
+10.  On the message **Add Permission to Lambda Function** click **OK**.
+11.  Select **Integration Request**.
+12.  Scroll to the bottom of the page and expand **Mapping Templates**.
+13.  Click **Add mapping template**.
+14.  For **Content-Type**, enter **application/json**, and then choose (click) the check mark.
+15.  On the message **Change passthrough behavior**, click **Yes, secure this integration**.
+16.  Paste the following code into the template body.
 
 ```
 {
@@ -93,12 +97,12 @@ TBD
 
 ```
 
-16.  Select **Save**. 
-17.  From the **Actions menu**, choose **Deploy API**.
-18.  For Resource Name, enter HeadersResource, and then choose Create Resource.
-19.  For Deployment stage, choose **[New Stage]**, and then enter a Stage name **demo**.
-20.  Choose **Deploy**. 
-21.  Record the URL displayed next to **Invoke URL** at the top of the Stage Editor, as this will be needed later in configuring Vault in the step [Create Connection](#create-connection).
+17.  Select **Save**. 
+18.  From the **Actions menu**, choose **Deploy API**.
+19.  For Resource Name, enter HeadersResource, and then choose Create Resource.
+20.  For Deployment stage, choose **[New Stage]**, and then enter a Stage name **demo**.
+21.  Choose **Deploy**. 
+22.  Record the URL displayed next to **Invoke URL** at the top of the Stage Editor, as this will be needed later in configuring Vault in the step [Create Connection](#create-connection).
 
 The creation of API Gateway **vsdk-spark-sample-external-queue** is now complete.
 
