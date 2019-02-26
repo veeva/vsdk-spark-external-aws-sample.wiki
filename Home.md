@@ -30,8 +30,9 @@ Subsequent loan approval requests can be made for the same item via a **Loan re-
 
 There are three main steps to setup this project for use.
 1.  [Create AWS Application Services](#create-aws-application-services) in the external system that will process the messages from vault.
-2.  [Create Vault Connection](#create-vault-connection) record in the source vault that links it to AWS.
+2.  [Create Vault Connection](#create-vault-connection) record in the vault that links it to AWS.
 3.  [Import Vault Packages](#import-vault-packages) to create necessary components and Spark Message Queues.
+4.  [Create Vault Queue](#create-vault-queue) object in the vault for the Spark Messages.
 
 The project contains a vault packages (VPK) in the "deploy-vpk" directory with the necessary Objects, Queues, and Vault Java SDK code. 
 
@@ -62,7 +63,7 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 3.  Select **Quick-Create Queue**. 
 4.  With the **vsdk-spark-sample-external-queue** SQS queue selected, select the **Permissions** tab. 
 5.  Click **Add a permission**. 
-6.  Configure the permissions:
+6.  Set the following values:
     *  For **Effect**, check **Allow**.
     *  For **Principle**, choose (click) the check mark next to **Everybody (*)**.
     *  For **Actions**, choose (click) the check mark next to the following:
@@ -84,7 +85,7 @@ TBD
 
 1.  Clone or download the sample Maven project [vSDK Spark AWS External Sample project](https://github.com/veeva/vsdk-spark-external-aws-sample) from GitHub, and save on your local machine.
 2.  In the [AWS Lambda console](https://console.aws.amazon.com/lambda/), click **Create function**.
-3.  Configure the new function:
+3.  Set the following values:
     *  Check **Author from scratch**.
     *  For **Name**, enter **vsdkSparkSampleValidateAndEnqueueMessage**.
     *  For **Runtime**, select **Node.js 8.10**.
@@ -108,7 +109,7 @@ TBD
 #### Create Lambda function **vsdkSparkSampleProcessMessage**
 
 1.  Whilst still in the [AWS Lambda console](https://console.aws.amazon.com/lambda/), click **Create function**.
-2.  Configure the new function:
+2.  Set the following values:
     *  Check **Author from scratch**.
     *  For **Name**, enter **vsdkSparkSampleProcessMessage**.
     *  For **Runtime**, select **Python 3.7**.
@@ -184,7 +185,7 @@ In this use case, we will create Vault to External records to link a *source* va
 ##### In vault
 
 1.  Log in and navigate to **Admin > Business Admin > Connections** and click **Create**
-2.  Choose the **Vault to External** connection type. Select **Continue**.
+2.  Choose the **External** connection type. Select **Continue**.
 3.  Enter **AWS Queue Sample API Gateway** in the **Name** field. 
 4.  Enter **vsdk_aws_queue_sample_api_gateway** in the **API Name** field. 
 5.  Enter your API Gateway Invoke URL in the **URL** field. This will be the value you were asked to record when creating the AWS API Gateway earlier and will look something like `https://12abcdefg2.execute-api.eu-west-2.amazonaws.com/demo`. Important - make sure **/message** is not included at the end of the URL.
@@ -222,10 +223,6 @@ Below is a rundown of the included components.
 
 -   **Loan approval** (vsdk_loan_approval__c)
 
-###### Queues
-
--   **AWS Sample Queue** (vsdk_aws_queue_sample__c)
-
 ###### VAULT JAVA SDK - Records Triggers
 
 -   **com.veeva.vault.custom.triggers.vSdkSparkExternalAwsSampleTrigger - AFTER INSERT** (vSdkAwsQueueSampleTrigger.java)
@@ -233,6 +230,23 @@ Below is a rundown of the included components.
 ###### VAULT JAVA SDK - Records Actions
 
 -   **Loan re-quote** (vSdkSparkExternalAwsSampleAction.java)
+
+
+### **Create Vault Queue**
+
+A **Queue** needs to be configured to utilize the Spark messaging functionality. These queues will handle messages that are produced via the Vault Java SDK `Message` and `QueueService`.
+
+##### In vault
+
+1.  Log in and navigate to **Admin > Configuration > Queue Setup > Queues** and click **Create**.
+2.  Set the following values:
+    *  Check **Author from scratch**.
+    *  For **Label**, enter **AWS Sample Queue**.
+    *  For **Name**, enter **vsdk_aws_queue_sample**.
+    *  For **Queue Type**, select **Outbound**.
+3. Click **Save**
+4. On the new Queue, scroll down to the **Queue Connections** section and click **Create**.
+5. Select the **vsdk_aws_queue_sample_api_gateway** and click **Save**.
 
 ## **Next Steps**
 
