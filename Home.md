@@ -45,7 +45,7 @@ TBD
 
 TBD
 
-#### Retrieve Vault PEM file for signature verification
+#### Retrieve Vault *PEM file** for signature verification
 
 TBD
 
