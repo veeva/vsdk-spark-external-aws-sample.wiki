@@ -82,20 +82,18 @@ TBD
 14.  For **Content-Type**, enter **application/json**, and then choose (click) the check mark.
 15.  On the message **Change passthrough behavior**, click **Yes, secure this integration**.
 16.  Paste the following code into the template body.
-
-```
-{
-    "method": "$context.httpMethod",
-    "body" : $input.json('$'),
-    "headers": {
-        #foreach($param in $input.params().header.keySet())
-        "$param": "$util.escapeJavaScript($input.params().header.get($param))"
-        #if($foreach.hasNext),#end
-        #end
+    ```
+    {
+        "method": "$context.httpMethod",
+        "body" : $input.json('$'),
+        "headers": {
+            #foreach($param in $input.params().header.keySet())
+            "$param": "$util.escapeJavaScript($input.params().header.get($param))"
+            #if($foreach.hasNext),#end
+            #end
+        }
     }
-}
-```
-
+    ```
 17.  Select **Save**. 
 18.  From the **Actions menu**, choose **Deploy API**.
 19.  For Resource Name, enter HeadersResource, and then choose Create Resource.
