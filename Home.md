@@ -98,9 +98,9 @@ TBD
 9.  In the inline code editor, select the folder **PublicKeys** and while it's highlighted select **File** then **New File** from the menu. 
 10.  Paste the contents of the **PEM file** created in section [Retrieve Vault **PEM file** for signature verification](#retrieve-vault-pem-file-for-signature-verification) into the **Untitled1** file. 
 11.  Select **File** then **Save As** from the menu, and enter the name of the **PEM file** created in section [Retrieve Vault **PEM file** for signature verification](#retrieve-vault-pem-file-for-signature-verification). This must contain the **.pem** extension, e.g. 00001.pem.
-12.  Scroll down to the **Environment Variables** section and enter the following:
-    *  Add key **VAULT_SAMPLE_SQS_QUEUE_URL**, with the value being the **URL** for the queue recorded in the section [Create SQS Queue **vsdk-spark-sample-external-queue**](#create-sqs-queue-vsdksparksampleexternalqueue).
-    *  Add key **PUBLIC_KEY_FILENAME**, with the value of the name of the **PEM file** used in step 11, including the extension. 
+12.  Scroll down to the **Environment Variables** section and add the following:
+    *  Key: **VAULT_SAMPLE_SQS_QUEUE_URL**; Value: **URL** for the queue recorded in the section [Create SQS Queue **vsdk-spark-sample-external-queue**](#create-sqs-queue-vsdksparksampleexternalqueue).
+    *  Key: **PUBLIC_KEY_FILENAME**; Value: name of the **PEM file** used in step 11, including the extension, e.g. 00001.pem. 
 13.  Scroll down to the **Basic settings** section and set the **Timeout** to **0 mins** and **20 sec**.
 14.  Click **Save**. 
 
