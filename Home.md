@@ -72,7 +72,7 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
         *  **SendMessage**
 7.  Select **Add Permission**. 
 8.  With the **vsdk-spark-sample-external-queue** SQS queue selected, select the **Details** tab. 
-9.  Record the **URL** displayed in the **Details** tab, as this will be needed later in configuring AWS in the step [Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**](#create-lambda-function-vsdksparksamplevalidateandenqueuemessage).
+9.  Record the **URL** displayed in the **Details** tab, as this will be needed later in configuring AWS in the section [Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**](#create-lambda-function-vsdksparksamplevalidateandenqueuemessage).
 
 
 #### Retrieve Vault **PEM file** for signature verification
@@ -81,7 +81,10 @@ TBD
 
 #### Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**
 
-TBD
+##### First, you need to download the project
+
+1.  Clone or download the sample Maven project [vSDK Spark AWS External Sample project](https://github.com/veeva/vsdk-spark-external-aws-sample) from GitHub.
+
 
 #### Create Lambda function **vsdkSparkSampleProcessMessage**
 
@@ -154,9 +157,9 @@ The connection is now ready for use!
 
 The VPKs need to be deployed to your vault prior to debugging these use cases. 
 
-##### First, you need to download the project
+##### First, you need to retrieve the project
 
-1.  Clone or download the sample Maven project [vSDK Spark AWS External Sample project](https://github.com/veeva/vsdk-spark-external-aws-sample) from GitHub.
+1.  Retrieve the sample Maven project [vSDK Spark AWS External Sample project](https://github.com/veeva/vsdk-spark-external-aws-sample) that was previously downloaded from GitHub in section [Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**](#create-lambda-function-vsdksparksamplevalidateandenqueuemessage).
 2.  Run through the [Getting Started](https://developer.veevavault.com/sdk/#Getting_Started) guide to set up your deployment environment.
 
 
