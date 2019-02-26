@@ -37,7 +37,7 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 
 ### **Create AWS Application Services**
 
-#### Create AWS Role
+#### Create AWS IAM Role
 
 1.  In the [Amazon IAM console](https://console.aws.amazon.com/iam/), click **Roles** in the menu on the left hand side of the page.
 2.  Click **Create role**.
