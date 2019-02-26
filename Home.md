@@ -64,7 +64,7 @@ TBD
 9.  Record the **URL** displayed in the **Details** tab, as this will be needed later in configuring AWS in the step [Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**](#create-lambda-function-vsdksparksamplevalidateandenqueuemessage).
 
 
-#### Retrieve Vault *PEM file** for signature verification
+#### Retrieve Vault **PEM file** for signature verification
 
 TBD
 
