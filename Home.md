@@ -30,8 +30,8 @@ Subsequent loan approval requests can be made for the same item via a **Loan re-
 
 There are three main steps to setup this project for use.
 1.  [Create AWS Application Services](#create-aws-application-services) in the external system that will process the messages from vault.
-2.  [Create Connection](#create-connection) record in the source vault that links it to AWS.
-3.  [Import vault packages](#import-vault-packages) to create necessary components and Spark Message Queues.
+2.  [Create Vault Connection](#create-vault-connection) record in the source vault that links it to AWS.
+3.  [Import Vault Packages](#import-vault-packages) to create necessary components and Spark Message Queues.
 
 The project contains a vault packages (VPK) in the "deploy-vpk" directory with the necessary Objects, Queues, and Vault Java SDK code. 
 
@@ -133,7 +133,7 @@ TBD
 
 The creation of API Gateway **vsdk-spark-sample-external-queue** is now complete.
 
-### **Create Connection**
+### **Create Vault Connection**
 
 The *Connection* object is used to create records that define connections between different vaults or between a vault and an external system.
 
@@ -150,7 +150,7 @@ In this use case, we will create Vault to External records to link a *source* va
 
 The connection is now ready for use!
 
-### **Import vault packages**
+### **Import Vault Packages**
 
 The VPKs need to be deployed to your vault prior to debugging these use cases. 
 
