@@ -99,19 +99,40 @@ TBD
 10.  Paste the contents of the **PEM file** created in section [Retrieve Vault **PEM file** for signature verification](#retrieve-vault-pem-file-for-signature-verification) into the **Untitled1** file. 
 11.  Select **File** then **Save As** from the menu, and enter the name of the **PEM file** created in section [Retrieve Vault **PEM file** for signature verification](#retrieve-vault-pem-file-for-signature-verification). This must contain the **.pem** extension, e.g. 00001.pem.
 12.  Scroll down to the **Environment Variables** section and add the following:
-    *  Key: **VAULT_SAMPLE_SQS_QUEUE_URL**; Value: **URL** for the queue recorded in the section [Create SQS Queue **vsdk-spark-sample-external-queue**](#create-sqs-queue-vsdksparksampleexternalqueue).
-    *  Key: **PUBLIC_KEY_FILENAME**; Value: name of the **PEM file** used in step 11, including the extension, e.g. 00001.pem. 
+    *  **Key:** **VAULT_SAMPLE_SQS_QUEUE_URL**; **Value:** URL for the queue recorded in the section [Create SQS Queue **vsdk-spark-sample-external-queue**](#create-sqs-queue-vsdksparksampleexternalqueue).
+    *  **Key:** **PUBLIC_KEY_FILENAME**; **Value:** name of the PEM file used in step 11, including the extension, e.g. 00001.pem. 
 13.  Scroll down to the **Basic settings** section and set the **Timeout** to **0 mins** and **20 sec**.
-14.  Click **Save**. 
-
+14.  Click **Save**.
+15.  Click **Functions** in the breadcrumb trial at the top the page to return to the main functions page. 
 
 #### Create Lambda function **vsdkSparkSampleProcessMessage**
 
-TBD
+1.  Whilst still in the [AWS Lambda console](https://console.aws.amazon.com/lambda/), click **Create function**.
+2.  Configure the new function:
+    *  Check **Author from scratch**.
+    *  For **Name**, enter **vsdkSparkSampleProcessMessage**.
+    *  For **Runtime**, select **Python 3.7**.
+    *  For **Role**, select **Choose an existing role**.
+    *  For **Existing role**, select **SparkSampleAwsRole** that was created earlier.
+3.  Click **Create function**. 
+4.  Scroll to the **Function code** section and in the **Code entry type** dropdown, select **Upload a .zip file**.
+5.  Click **Upload**. 
+6.  From the sample Maven project **vSDK Spark AWS External Sample project** downloaded in step 1, select the **\aws-lambda-samples\vsdkSparkSampleProcessMessage.zip** file. 
+7.  Click **Save**. 
+8.  Scroll down to the **Environment Variables** section and add the following:
+    *  **Key:** **CLIENT_ID**; **Value:** **vsdk-sparksample-aws-process-message**. 
+    *  **Key:** **VAULT_API_BURST_LIMIT_CUTOFF**; **Value:** **200**. 
+    *  **Key:** **VAULT_VQL_PAGE_LIMIT**; **Value:** **500**. 
+    *  **Key:** **VAULT_REST_API_BASE_URL**; **Value:** **https://**<YourVault>**/api/v18.3/**. 
+    *  **Key:** **VAULT_USER**; **Value:** Your Vault Integration service account's username. 
+    *  **Key:** **VAULT_PASSWORD**; **Value:** Your Vault Integration service account's password. 
+9.  Scroll down to the **Basic settings** section and set the **Timeout** to **0 mins** and **30 sec**.
+10.  Click **Save**. 
 
 #### Create API Gateway **vsdk-spark-sample-external-queue**
 
-1.  In the [API Gateway console](https://console.aws.amazon.com/apigateway/), click **Create API**.
+1.  Whilst still in the [API Gateway console](https://console.aws.amazon.com/apigateway/), 
+click **Create API**.
 2.  Configure the integration point:
     *  For **protocal**, choose **REST**.
     *  For type, choose **New API**.
