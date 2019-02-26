@@ -43,7 +43,23 @@ TBD
 
 #### Create SQS Queue **vsdk-spark-sample-external-queue**
 
-TBD
+1.  In the [Amazon SQS console](https://console.aws.amazon.com/sqs/), click **Create New Queue**.
+2.  Configure the new Queue:
+    *  For **Queue Name**, enter **vsdk-spark-sample-external-queue**.
+    *  For **Region**, choose your Region.
+    *  For **type of queue**, choose **Standard Queue**.
+3.  Select **Quick-Create Queue**. 
+4.   With the **vsdk-spark-sample-external-queue** SQS queue selected, select the **Permissions** tab. 
+5.  Click **Add a permission**. 
+6.  Configure the permissions:
+    *  For **Effect**, check **Allow**.
+    *  For **Principle**, choose (click) the check mark next to **Everybody (*)**.
+    *  For **Actions**, choose (click) the check mark next to the following:
+        *  **DeleteMessage**
+        *  **GetQueueURL**
+        *  **ReceiveMessage**
+        *  **SendMessage**
+7.  Select **Add Permission**. 
 
 #### Retrieve Vault *PEM file** for signature verification
 
