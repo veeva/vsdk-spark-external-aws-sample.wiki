@@ -37,8 +37,30 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 
 ### **Create AWS Application Services**
 
-##### SQS Queue - **vsdk-spark-sample-external-queue**
-    
+#### Create AWS Role
+
+TBD
+
+#### Create SQS Queue **vsdk-spark-sample-external-queue**
+
+TBD
+
+#### Create API Gateway **vsdk-spark-sample-external-queue**
+
+TBD
+
+#### Retrieve Vault PEM file for signature verification
+
+TBD
+
+#### Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**
+
+TBD
+
+#### Create Lambda function **vsdkSparkSampleProcessMessage**
+
+TBD
+
 
 
 ### **Create Connection**
