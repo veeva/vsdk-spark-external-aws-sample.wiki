@@ -223,6 +223,11 @@ Below is a rundown of the included components.
 
 -   **Loan approval** (vsdk_loan_approval__c)
 
+###### Picklists
+
+-   **Loan Period (Months)** (vsdk_loan_period_months1__c)
+-   **Approval Status** (vsdk_approval_status1__c)
+
 ###### VAULT JAVA SDK - Records Triggers
 
 -   **com.veeva.vault.custom.triggers.vSdkSparkExternalAwsSampleTrigger - AFTER INSERT** (vSdkAwsQueueSampleTrigger.java)
