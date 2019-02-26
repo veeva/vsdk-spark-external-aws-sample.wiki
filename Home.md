@@ -74,7 +74,6 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 8.  With the **vsdk-spark-sample-external-queue** SQS queue selected, select the **Details** tab. 
 9.  Record the **URL** displayed in the **Details** tab, as this will be needed later in configuring AWS in the section [Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**](#create-lambda-function-vsdksparksamplevalidateandenqueuemessage).
 
-
 #### Retrieve Vault **PEM file** for signature verification
 
 TBD
@@ -83,7 +82,27 @@ TBD
 
 ##### First, you need to download the project
 
-1.  Clone or download the sample Maven project [vSDK Spark AWS External Sample project](https://github.com/veeva/vsdk-spark-external-aws-sample) from GitHub.
+1.  Clone or download the sample Maven project [vSDK Spark AWS External Sample project](https://github.com/veeva/vsdk-spark-external-aws-sample) from GitHub, and save on your local machine.
+2.  In the [AWS Lambda console](https://console.aws.amazon.com/lambda/), click **Create function**.
+3.  Configure the new function:
+    *  Check **Author from scratch**.
+    *  For **Name**, enter **vsdkSparkSampleValidateAndEnqueueMessage**.
+    *  For **Runtime**, select **Node.js 8.10**.
+    *  For **Role**, select **Choose an existing role**.
+    *  For **Existing role**, select **SparkSampleAwsRole** that was created earlier.
+4.  Click **Create function**. 
+5.  Scroll to the **Function code** section and in the **Code entry type** dropdown, select **Upload a .zip file**.
+6.  Click **Upload**. 
+7.  From the sample Maven project **vSDK Spark AWS External Sample project** downloaded in step 1, select the **\aws-lambda-samples\vsdkSparkSampleValidateAndEnqueueMessage.zip** file. 
+8.  Click **Save**. 
+9.  In the inline code editor, select the folder **PublicKeys** and while it's highlighted select **File** then **New File** from the menu. 
+10.  Paste the contents of the **PEM file** created in section [Retrieve Vault **PEM file** for signature verification](#retrieve-vault-pem-file-for-signature-verification) into the **Untitled1** file. 
+11.  Select **File** then **Save As** from the menu, and enter the name of the **PEM file** created in section [Retrieve Vault **PEM file** for signature verification](#retrieve-vault-pem-file-for-signature-verification). This must contain the **.pem** extension, e.g. 00001.pem.
+12.  Scroll down to the **Environment Variables** section and enter the following:
+    *  Add key **VAULT_SAMPLE_SQS_QUEUE_URL**, with the value being the **URL** for the queue recorded in the section [Create SQS Queue **vsdk-spark-sample-external-queue**](#create-sqs-queue-vsdksparksampleexternalqueue).
+    *  Add key **PUBLIC_KEY_FILENAME**, with the value of the name of the **PEM file** used in step 11, including the extension. 
+13.  Scroll down to the **Basic settings** section and set the **Timeout** to **0 mins** and **20 sec**.
+14.  Click **Save**. 
 
 
 #### Create Lambda function **vsdkSparkSampleProcessMessage**
@@ -129,10 +148,9 @@ TBD
     ```
 17.  Select **Save**. 
 18.  From the **Actions menu**, choose **Deploy API**.
-19.  For Resource Name, enter HeadersResource, and then choose Create Resource.
-20.  For Deployment stage, choose **[New Stage]**, and then enter a Stage name **demo**.
-21.  Choose **Deploy**. 
-22.  Record the URL displayed next to **Invoke URL** at the top of the Stage Editor, as this will be needed later in configuring Vault in the step [Create Connection](#create-connection).
+19.  For Deployment stage, choose **[New Stage]**, and then enter a Stage name **demo**.
+20.  Choose **Deploy**. 
+21.  Record the URL displayed next to **Invoke URL** at the top of the Stage Editor, as this will be needed later in configuring Vault in the step [Create Connection](#create-connection).
 
 The creation of API Gateway **vsdk-spark-sample-external-queue** is now complete.
 
