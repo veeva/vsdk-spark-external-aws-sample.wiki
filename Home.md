@@ -39,7 +39,18 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 
 #### Create AWS Role
 
-TBD
+1.  In the [Amazon IAM console](https://console.aws.amazon.com/iam/), click **Roles** in the menu on the left hand side of the page.
+2.  Click **Create role**.
+3.  Select **AWS service** as the type of trusted entity and then select the service **Lambda**. 
+4.  Click **Next: Permissions**.
+5.  Add the following **permissions policies** by searching for the policy name and when it appears clicking the check mark next to it: 
+    *  **AWSLambdaBasicExecutionRole**
+    *  **AWSLambdaSQSQueueExecutionRole**
+    *  **AmazonSQSFullAccess**
+6.  Click **Next: Tags**.
+7.  Click **Next: Review**.
+8.  For **Role Name**, enter **SparkSampleAwsRole**.
+7.  Click **Create role**.
 
 #### Create SQS Queue **vsdk-spark-sample-external-queue**
 
