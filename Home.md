@@ -33,6 +33,7 @@ There are three main steps to setup this project for use.
 2.  [Create Vault Connection](#create-vault-connection) record in the vault that links it to AWS.
 3.  [Import Vault Packages](#import-vault-packages) to create necessary components and Spark Message Queues.
 4.  [Create Vault Queue](#create-vault-queue) object in the vault for the Spark Messages.
+5.  [Configure Public Key](#configure-public-key) within the lambda function **vsdkSparkSampleValidateAndEnqueueMessage** for message signature verification.
 
 The project contains a vault packages (VPK) in the "deploy-vpk" directory with the necessary Objects, Queues, and Vault Java SDK code. 
 
@@ -75,9 +76,35 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 8.  With the **vsdk-spark-sample-external-queue** SQS queue selected, select the **Details** tab. 
 9.  Record the **URL** displayed in the **Details** tab, as this will be needed later in configuring AWS in the section [Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**](#create-lambda-function-vsdksparksamplevalidateandenqueuemessage).
 
-#### Retrieve Vault **PEM file** for signature verification
+### Configure Public Key
 
-TBD
+##### First, you create a **loan approval** record to fire a message containing the Vault API Signature's Certificate Id, as this will correspond to the certificate used within the Spark messages
+
+
+##### Next, you configure the public key within Vault
+
+1.  In the [AWS Lambda console](https://console.aws.amazon.com/lambda/), click the function **vsdkSparkSampleValidateAndEnqueueMessage**.
+2.  At the top of the screen select **Monitoring** which will display a screen showing **CloudWatch metrics at a glance**
+3.  Click **View logs in CloudWatch**, which will open **CloudWatch Management Console** in a new tab. 
+4.  Click the **Log Stream** with the Last Event Time. 
+5.  Click the **Text** radio button, which will display a screen like the one below.
+
+
+
+2.  Scroll to the **Function code** section and in the **Code entry type** dropdown, select **Upload a .zip file**.
+6.  Click **Upload**. 
+7.  From the sample Maven project **vSDK Spark AWS External Sample project** downloaded in step 1, select the **\aws-lambda-samples\vsdkSparkSampleValidateAndEnqueueMessage.zip** file. 
+8.  Click **Save**. 
+9.  In the inline code editor, select the folder **PublicKeys** and while it's highlighted select **File** then **New File** from the menu. 
+10.  Paste the contents of the **PEM file** created in section [Retrieve Vault **PEM file** for signature verification](#retrieve-vault-pem-file-for-signature-verification) into the **Untitled1** file. 
+11.  Select **File** then **Save As** from the menu, and enter the name of the **PEM file** created in section [Retrieve Vault **PEM file** for signature verification](#retrieve-vault-pem-file-for-signature-verification). This must contain the **.pem** extension, e.g. 00001.pem.
+12.  Scroll down to the **Environment Variables** section and add the following:
+    *  **Key:** **VAULT_SAMPLE_SQS_QUEUE_URL**; **Value:** URL for the queue recorded in the section [Create SQS Queue **vsdk-spark-sample-external-queue**](#create-sqs-queue-vsdksparksampleexternalqueue).
+    *  **Key:** **PUBLIC_KEY_FILENAME**; **Value:** name of the PEM file used in step 11, including the extension, e.g. 00001.pem. 
+13.  Scroll down to the **Basic settings** section and set the **Timeout** to **0 mins** and **20 sec**.
+14.  Click **Save**.
+15.  Click **Functions** in the breadcrumb trial at the top the page to return to the main functions page. 
+
 
 #### Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**
 
