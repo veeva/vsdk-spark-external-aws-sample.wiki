@@ -264,8 +264,10 @@ A **Queue** needs to be configured to utilize the Spark messaging functionality.
 
 ##### First, you create a **loan approval** record to fire a message containing the Vault API Signature's Certificate Id, as this will correspond to the certificate used within the Spark messages
 
+1.  Complete steps 1 to 4 in **part 1** of the page [Run the project](./run-the-project), which creates a **Loan Approval** record which in turn triggers a Spark message to be sent to AWS. Step 5 won't complete since the public key hasn't been set up within AWS to validate the record against.
+2.  Delete the **Loan Approval** record that has just been created.
 
-##### Next, you configure the public key within Vault
+##### Next, you configure the public key within AWS
 
 <img src="/uploads/ff7a9d407252add56375d5baf32aea7b/2019_02_27_18_31_11_CloudWatch_Management_Console.png"  label="loanapproval" width="90%">
 
