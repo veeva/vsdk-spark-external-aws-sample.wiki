@@ -235,9 +235,38 @@ The following code shows the application/json mapping template used to do this:
 }
 ```
 
-The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` is then automatically run to both validate the mapped message and to enqueue it ready for processing.
+The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` is then automatically run to both validate the mapped message and to en-queue it ready for processing.
 
 ### Step 4
+
+The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` performs a number of different tasks. In AWS it's possible to code in any one of a number of different programming languages depending on your personal preference. The step is done using `node.js 8.10` since when used within lambda it has a built in `crypto` library, which means the code can easily be viewed and edited in-line within the `Lambda console`.
+
+The function starts retrieve the environment variables, which in this  `queueURL` this stores the URL of the SQS inbound messaging queue that the message will be queued on once it has been validated. It then calls the main `exports.handler` method to start the processing.
+
+```javascript
+
+...
+
+//
+// Retrieve Environment variables
+//
+const queueURL = process.env.VAULT_SAMPLE_SQS_QUEUE_URL; // e.g. 'https://sqs.us-east-2.amazonaws.com/1234567891011/vsdk-spark-sample-external-queue'
+
+//
+// Main Handler Method
+//
+exports.handler = async function(event, context, callback) {
+  try {
+
+...
+
+```
+
+The first processing step is to 
+
+
+
+
 
 
 ### Step 5
