@@ -102,6 +102,7 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 11.  Click **Save**.
 12.  Click **Functions** in the breadcrumb trial at the top the page to return to the main functions page. 
 
+
 #### Create Lambda function **vsdkSparkSampleProcessMessage**
 
 1.  Whilst still in the [AWS Lambda console](https://console.aws.amazon.com/lambda/), click **Create function**.
@@ -125,6 +126,11 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
     *  **Key:** **VAULT_PASSWORD**; **Value:** Your Vault Integration service account's password. 
 9.  Scroll down to the **Basic settings** section and set the **Timeout** to **0 mins** and **30 sec**.
 10.  Click **Save**. 
+11.  Scroll up to the **Designer** section and in the **Add triggers** section on the left hand side of the screen, select **SQS**
+12.  In the **Configure triggers** section, select the SQS Queue **vsdk-spark-sample-external-queue**.
+13.  Make sure **Enable trigger** is checked and click **Add**.
+
+Note: Now this trigger is enabled background processing will be running in your AWS environment which will counts towards your billable resources. To stop this at any time, simply disable this trigger and press save.
 
 #### Create API Gateway **vsdk-spark-sample-external-queue**
 
@@ -171,6 +177,11 @@ click **Create API**.
 21.  Record the URL displayed next to **Invoke URL** at the top of the Stage Editor, as this will be needed later in configuring Vault in the step [Create Connection](#create-connection).
 
 The creation of API Gateway **vsdk-spark-sample-external-queue** is now complete.
+
+
+
+
+
 
 ### **Create Vault Connection**
 
@@ -262,8 +273,8 @@ A **Queue** needs to be configured to utilize the Spark messaging functionality.
 2.  At the top of the screen select **Monitoring** which will display a screen showing **CloudWatch metrics at a glance**
 3.  Click **View logs in CloudWatch**, which will open **CloudWatch Management Console** in a new tab. 
 4.  Click the **Log Stream** with the Last Event Time. 
-5.  Click the **Text** radio button, which will display a screen like the one below.
-6.  Make a note of the **File Name** and copy the **File contents** as this will be needed shortly.
+5.  Click the **Text** radio button, which will display a screen like the one above.
+6.  Make a note of the **File Name** and copy the **File contents** which are highlighted as this will be needed shortly.
 7.  Return to the **AWS Lambda console** tab and select **Configuration**
 8.  Scroll to the **Function code** section
 9.  In the inline code editor, select the folder **PublicKeys** and while it's highlighted select **File** then **New File** from the menu. 
