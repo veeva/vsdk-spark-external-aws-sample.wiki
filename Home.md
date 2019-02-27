@@ -260,7 +260,7 @@ A **Queue** needs to be configured to utilize the Spark messaging functionality.
 4. On the new Queue, scroll down to the **Queue Connections** section and click **Create**.
 5. Select the **vsdk_aws_queue_sample_api_gateway** and click **Save**.
 
-### Configure Public Key
+### **Configure Public Key**
 
 ##### First, you create a **loan approval** record to fire a message containing the Vault API Signature's Certificate Id, as this will correspond to the certificate used within the Spark messages
 
