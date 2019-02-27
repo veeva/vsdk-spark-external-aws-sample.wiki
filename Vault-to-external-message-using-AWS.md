@@ -214,6 +214,28 @@ Once in the `moveMessagesToQueue` method, the Spark Message is constructed and p
 
 ### Step 3
 
+Messages sent from vault are passed using a POST to the API Gateway `vsdk-spark-sample-external-queue` using the URL gateway specified in the `vsdk_aws_queue_sample_api_gateway` connection.
+
+As this is a public endpoint it is necessary to secure it to ensure the incoming request is authorized and has come from Vault. Standard authorization within AWS API Gateways is done within the Request method, however in the case of verifying Spark messages this isn't possible. Spark messages are signed for verification using both the header and body contents for added security whereas request methods can only set up to authorize messages using header values. 
+
+As a result, in this AWS example message verification is carried out when processing the incoming messages `integration request` instead. In AWS messages `integration requests` only contain the message body as standard. As a result it's necessary to explicitly change the passthrough behaviour of the integration to add a mapping template which passes both the body, the method and the header values.
+
+The following code shows the application/json mapping template used to do this:
+
+```
+{
+    "method": "$context.httpMethod",
+    "body" : $input.json('$'),
+    "headers": {
+        #foreach($param in $input.params().header.keySet())
+        "$param": "$util.escapeJavaScript($input.params().header.get($param))"
+        #if($foreach.hasNext),#end
+        #end
+    }
+}
+```
+
+The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` is then automatically run to both validate the mapped message and to enqueue it ready for processing.
 
 ### Step 4
 
