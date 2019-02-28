@@ -1,7 +1,7 @@
 To see the project in action, configure the  [debugger](https://developer.veevavault.com/sdk/#Debug_Setup) and set breakpoints or  [deploy](https://developer.veevavault.com/sdk/#Deploy) the code to your vault. Once the project is in debug or deployed to vault, you can run the project.
 
 There are two parts to this project: 
-* Create a AWS Hire Purchase quote record in vault. This triggers the AWS Finance application to generate a quote and use Vault's REST API's to update the quote details for the AWS Hire Purchase quote record in vault.
+* Create a new Loan Approval quote record in vault. This triggers the AWS Finance application to generate a quote and use Vault's REST API's to update the quote details for the AWS Hire Purchase quote record in vault.
 * Get a re-quote for the same record from the previous part by calling the record action **Loan re-quote**. As previously the Vault's REST API's are used by AWS to update the quote details.
 
 ## Part 1
