@@ -214,5 +214,5 @@ Once in the `moveMessagesToQueue` method, the Spark Message is constructed and p
 
 ## **Next Steps**
 
-* [Spark Message Processing in AWS](./Spark-Messaging-Processing-in-AWS) provides a detailed understanding of how the sample components work.
+* [External Spark Message Processing](./External-Spark-Messaging-Processing) provides a detailed understanding of how the sample components work.
 
