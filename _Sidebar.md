@@ -9,3 +9,8 @@
     * [Create Vault Queue](../wiki/Home/#create-vault-queue)
     * [Configure Public Key](../wiki/Home/#configure-public-key)
 
+## Vault to External Example
+
+* [Run the Project](../wiki/Run-the-Project)
+1. [Vault to External Messages](../wiki/Vault-to-External-Messages)
+1. [AWS Spark Message Processing](../wiki/AWS-Spark-Message-Processing)
