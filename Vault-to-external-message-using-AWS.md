@@ -288,6 +288,8 @@ The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` is then automatic
 
 The lambda function **vsdkSparkSampleValidateAndEnqueueMessage** performs a number of different tasks. In AWS it's possible to code in any one of a number of different programming languages depending on your personal preference. The step is done using **node.js 8.10** since when used within lambda it has a built in `crypto` library, which means the code can easily be viewed and edited in-line within the `Lambda console`.
 
+##### Retrieve environment variables
+
 The function starts retrieve the environment variables, which in this  `queueURL` this stores the URL of the SQS inbound messaging queue that the message will be queued on once it has been validated. It then calls the main `exports.handler` method to start the processing.
 
 ```javascript
@@ -304,6 +306,8 @@ exports.handler = async function(event, context, callback) {
   try {
 ...
 ```
+
+##### Retrieve Spark Message
 
 The first processing step is to 
 
