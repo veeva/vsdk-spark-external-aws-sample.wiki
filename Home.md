@@ -178,11 +178,6 @@ click **Create API**.
 
 The creation of API Gateway **vsdk-spark-sample-external-queue** is now complete.
 
-
-
-
-
-
 ### **Create Vault Connection**
 
 The *Connection* object is used to create records that define connections between different vaults or between a vault and an external system.
@@ -214,13 +209,17 @@ The VPKs need to be deployed to your vault prior to debugging these use cases.
 
 1.  In the vault, log in and navigate to **Admin > Deployment > Inbound Packages** and click **Import**: 
 
-    > Deploy Message Processor code:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-code.vpk** file.
+    > Deploy vault components:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-components\vsdk-spark-external-aws-sample-components-1.vpk** file.
 
 2.  From the **Actions** menu, select **Review & Deploy**. Vault displays a list of all components in the package.  
 3.  Review the prompts to deploy the package. You will receive an email when the deployment is complete.
-4.  Repeat steps 1-3 for the vault components:
+4.  Repeat steps 1-3 for the vault sample code components:
 
-    > Deploy vault components:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-components\vsdk-spark-external-aws-sample-components.vpk** file.
+    > Deploy Message Processor code:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-code.vpk** file.
+
+5.  Repeat steps 1-3 for the remaining vault components:
+
+    > Deploy Message Processor code:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-components-2.vpk** file.
 
 Once the package has been deployed, you will want to review the configuration and understand the normal behavior so you can observe the effects of the sample trigger code.
 
