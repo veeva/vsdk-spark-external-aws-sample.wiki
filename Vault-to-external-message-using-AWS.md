@@ -346,7 +346,9 @@ The javascript file `keymanager.js` contains functionality to manage then calls 
     }
 ...
 ```
-HERE
+The `pemFileExists` method checks to see if the Public Key exists locally which in most cases it does. If it doesn't it pulls details of the key from the Vault via the Rest API. To get the vault key using the Rest API a `sessionId` is retrieved using `getSessionId` passing in `vaultHostname`, `vaultIntegrationUser` and `vaultIntegrationPassword` which are derived from the corresponding environt variable values. `getPublicKey` then retrieves the public key file contents and writes details to the **Cloudwatch logs**, so the Public key can be created manually.
+
+Ideally the code would create the missing **.pem** file automatically, however in lambda this isn't currently possible as files cannot be written from within code.
 
 ```javascript
     pemFileExists: async function(certificateId) {
@@ -369,6 +371,93 @@ HERE
     }
 ```
 
+###### Retrieve session id via REST API
+
+Retrieving the session id is done in the method `getSessionId`, which constructs a POST request for the API endpoint `/api/auth` and sends the request using `makePostRequest`, from which the session is obtained and returned from `response["sessionId"]`.
+
+```javascript
+var getSessionId = async function(hostname, username, password) {
+    
+    // Build the post string from an object
+    var postdata = querystring.stringify({
+      'username': username,
+      'password': password
+    });
+
+    var options = { method: 'POST',
+      host: hostname,
+      path: '/api/auth',
+      headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Content-Length': Buffer.byteLength(postdata)
+      }
+    };
+    
+    let response = await makePostRequest(options, postdata);
+    var responseStatus = response["responseStatus"];
+    if (responseStatus == 'SUCCESS') {
+        return response["sessionId"];
+    } else {
+        // Enter error handling based on your method used in AWS
+        console.log("Error obtaining Session Id for user '" + username + "' in order to retrieve PEM file for configuring verification");
+        return '';
+    }
+
+}
+```
+
+`makePostRequest` posts the `https.request` before using a `promise` to wait for a response and then return the data.
+
+```javascript
+var makePostRequest = function(options, postdata) {
+    return new Promise((resolve, reject) => {
+        const req = https.request(options, (res) => {
+            const chunks = [];
+            var returnData = "";    
+            res.on("data", function (d) {
+                returnData += d;
+            });
+            res.on('end', () => {
+                resolve(JSON.parse(returnData));
+            });
+        });
+    
+        req.on('error', (e) => {
+            reject(e.message);
+        });
+
+        // Send the request
+        if(postdata) {
+            req.write(postdata);
+        } else {
+            req.write('');
+        }
+        req.end();
+    });
+}
+```
+###### Retrieve public key via REST API
+
+Retrieving the key is done in the method `getPublicKey`, which constructs a GET request for the API endpoint `/api/v18.3/services/certificate/'+certId` and sends the request using `makeGetRequest`. The key is return within the API calls response body.
+
+```javascript
+var getPublicKey = async function(sessionId,certId,hostname) {
+    
+    let certPath = '/api/v18.3/services/certificate/'+certId;
+    console.log("certPath: " + certPath);
+
+    var options = { method: 'GET',
+      host: hostname,
+      path: certPath,
+      headers: {
+          'authorization': sessionId
+      }
+    };
+    
+    let response = await makeGetRequest(options, '');
+    return response;
+}
+```
 
 ##### Validate Spark Message
 
