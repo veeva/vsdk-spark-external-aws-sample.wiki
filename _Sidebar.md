@@ -13,4 +13,4 @@
 
 * [Run the Project](../wiki/Run-the-Project)
 1. [Vault to External Messages](../wiki/Vault-to-External-Messages)
-1. [AWS Spark Message Processing](../wiki/AWS-Spark-Message-Processing)
+1. [External Spark Message Processing](../wiki/External-Spark-Message-Processing)
