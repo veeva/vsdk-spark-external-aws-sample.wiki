@@ -214,17 +214,16 @@ Once in the `moveMessagesToQueue` method, the Spark Message is constructed and p
 
 ### Step 3
 
-Messages sent from vault are passed using a POST to the API Gateway `vsdk-spark-sample-external-queue` using the URL gateway specified in the `vsdk_aws_queue_sample_api_gateway` connection.
+Messages sent from vault are passed using a POST to the API Gateway **vsdk-spark-sample-external-queue** using the URL gateway specified in the **vsdk_aws_queue_sample_api_gateway** connection.
 
 As this is a public endpoint it is necessary to secure it to ensure the incoming request is authorized and has come from Vault. Standard authorization within AWS API Gateways is done within the Request method, however in the case of verifying Spark messages this isn't possible. Spark messages are signed for verification using both the header and body contents for added security whereas request methods can only set up to authorize messages using header values. 
 
-As a result, in this AWS example message verification is carried out when processing the incoming messages `integration request` instead. In AWS messages `integration requests` only contain the message body as standard. As a result it's necessary to explicitly change the passthrough behaviour of the AWS integration to add a mapping template which passes both the body, the method and the header values.
+As a result, in this AWS example message verification is carried out when processing the incoming messages **integration request** instead. In AWS messages integration requests only contain the message body as standard. As a result it's necessary to explicitly change the pass-through behaviour of the AWS integration to add a mapping template which passes both the body and the header values.
 
 The following code shows the application/json mapping template used to do this:
 
 ```
 {
-    "method": "$context.httpMethod",
     "body" : $input.json('$'),
     "headers": {
         #foreach($param in $input.params().header.keySet())
@@ -239,7 +238,6 @@ Once transformed by the mapping template the spark message will be formatted as 
 
 ```
 {
-    "method": "POST",
     "body": {
         "vault_host_name": "sample-spark-vault.vaultdev.com",
         "vault_name": "Java SDK Spark",
@@ -284,13 +282,11 @@ Once transformed by the mapping template the spark message will be formatted as 
 }
 ```
 
-
-
 The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` is then automatically run to both validate the mapped message and to en-queue it ready for processing.
 
 ### Step 4
 
-The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` performs a number of different tasks. In AWS it's possible to code in any one of a number of different programming languages depending on your personal preference. The step is done using `node.js 8.10` since when used within lambda it has a built in `crypto` library, which means the code can easily be viewed and edited in-line within the `Lambda console`.
+The lambda function **vsdkSparkSampleValidateAndEnqueueMessage** performs a number of different tasks. In AWS it's possible to code in any one of a number of different programming languages depending on your personal preference. The step is done using **node.js 8.10** since when used within lambda it has a built in `crypto` library, which means the code can easily be viewed and edited in-line within the `Lambda console`.
 
 The function starts retrieve the environment variables, which in this  `queueURL` this stores the URL of the SQS inbound messaging queue that the message will be queued on once it has been validated. It then calls the main `exports.handler` method to start the processing.
 
