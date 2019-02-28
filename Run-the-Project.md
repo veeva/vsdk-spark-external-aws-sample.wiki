@@ -8,7 +8,7 @@ There are two parts to this project:
 
 1.  Navigate to your  **Admin -> Business Admin -> Loan Approvals** tab in your vault and  **Create** a new record:    
 
-    <img src="/uploads/b0ffd90fb3f9ed085f2ca27a725f319d/2019_02_25_15_26_29_Veeva_Vault_Admin_Loan_Approvals.png"  label="step1" width="90%">
+    <img src="uploads/b0ffd90fb3f9ed085f2ca27a725f319d/2019_02_25_15_26_29_Veeva_Vault_Admin_Loan_Approvals.png"  label="step1" width="90%">
    
 2.  Enter values in the following fields:
     *  **Forename** e.g. John 
@@ -17,17 +17,17 @@ There are two parts to this project:
     *  **Loan Amount** e.g. 2000
     *  **Loan Period (Months)** e.g. 36
 
-    <img src="/uploads/c743964a5118f170ad9ae839d36eeb61/2019_02_25_15_33_05_Veeva_Vault_Admin_Loan_Approvals.png"  label="step2" width="90%">
+    <img src="uploads/c743964a5118f170ad9ae839d36eeb61/2019_02_25_15_33_05_Veeva_Vault_Admin_Loan_Approvals.png"  label="step2" width="90%">
 
 3.  Click  **Save**.
 4.  Verify that the **Approval Status** field has been updated to Pending Finance Approval, by the trigger vSdkAwsQueueSampleTrigger. The **Approval Status** field will be updated to Pending Finance Approval.
 
-    <img src="/uploads/8e932b34c8f5bebc193a4192b58d3025/2019_02_21_10_57_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step4" width="38%">
+    <img src="uploads/8e932b34c8f5bebc193a4192b58d3025/2019_02_21_10_57_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step4" width="38%">
 
 5.  Wait a moment then refresh the browser page
 6.  Verify the AWS finance application has generate a quote and provided details by populating the fields in the **AWS Finance Details** section.
 
-    <img src="/uploads/50a1206ed053761d2390f71ed86577c4/2019_02_25_15_35_54_Veeva_Vault_Admin_Loan_Approvals.png"  label="step4" width="70%">
+    <img src="uploads/50a1206ed053761d2390f71ed86577c4/2019_02_25_15_35_54_Veeva_Vault_Admin_Loan_Approvals.png"  label="step4" width="70%">
 
 That completes the first part of the example. The second part will cover using a record action to get a re-quote.
 
@@ -36,15 +36,15 @@ That completes the first part of the example. The second part will cover using a
 1.  Open the **vSDK AWS Hire Purchase Quote** record created in **part 1**.
 2.  Click the custom actions menu and select **Requote from AWS Finance**.
 
-    <img src="/uploads/565490de0d5d36f94b3d2f2b91c74189/2019_02_25_15_38_18_Veeva_Vault_Admin_Loan_Approvals.png"  label="step2" width="90%">
+    <img src="uploads/565490de0d5d36f94b3d2f2b91c74189/2019_02_25_15_38_18_Veeva_Vault_Admin_Loan_Approvals.png"  label="step2" width="90%">
 
 3.  Verify that the **Approval Status** field has been updated to Pending Finance Approval, by the trigger vSdkAwsQueueSampleTrigger. The **Approval Status** field will be updated to Pending Finance Approval.
 
-    <img src="/uploads/8e932b34c8f5bebc193a4192b58d3025/2019_02_21_10_57_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step3" width="38%">
+    <img src="uploads/8e932b34c8f5bebc193a4192b58d3025/2019_02_21_10_57_07_Veeva_Vault_Admin_vSDK_AWS_Hire_Purchase_Quote.png"  label="step3" width="38%">
 
 4.  Wait a moment then refresh the browser page
 5.  Verify the AWS finance application has generate a re-quote and provided details by populating the fields in the **AWS Finance Details** section. The interest rate will have changed from 15% to 12% and quote reference number will have been updated.
 
-    <img src="/uploads/a613947511a43636cc95e64f1e78f195/2019_02_25_15_39_19_Veeva_Vault_Admin_Loan_Approvals.png"  label="step5" width="70%">
+    <img src="uploads/a613947511a43636cc95e64f1e78f195/2019_02_25_15_39_19_Veeva_Vault_Admin_Loan_Approvals.png"  label="step5" width="70%">
 
 That completes the sample project. Please refer to the wiki pages and code for more details about the project.
