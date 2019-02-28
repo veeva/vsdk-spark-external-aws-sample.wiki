@@ -23,7 +23,7 @@ Subsequent loan approval requests can be made for the same item via a **Loan re-
 
 ### General Guidelines
 
-## **Vault to External Setup**
+## **Setup**
 
 ### Prerequisites
 1.  An AWS account. If you don't have one sign up for an account at [AWS Free Tier](https://aws.amazon.com/free/free-tier/).
@@ -178,7 +178,7 @@ click **Create API**.
 
 The creation of API Gateway **vsdk-spark-sample-external-queue** is now complete.
 
-### **Create Vault Connection**
+### **Vault Connection**
 
 The *Connection* object is used to create records that define connections between different vaults or between a vault and an external system.
 
