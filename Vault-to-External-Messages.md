@@ -4,10 +4,6 @@ The Vault Java SDK `QueueService` and `Message` interfaces are used to implement
 
 For full details on the interfaces and methods used, please review the [Javadocs](https://repo.veevavault.com/).
 
-The external system will then receive the messages via a gateway from where it must first validate the message has definitely come from Vault, before adding it to it's own inbound message processing queue. 
-
-During message processing the external system can then make calls back to Vault using the [REST API](https://developer.veevavault.com/docs/#rest-api) to retrieve additional information from Vault and make any subsequent data updates.
-
 ## Code Logic
 
 ### Integration Components
