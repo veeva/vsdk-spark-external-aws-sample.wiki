@@ -281,4 +281,4 @@ A **Queue** needs to be configured to utilize the Spark messaging functionality.
 ## **Next Steps**
 
 * [Run the project](./run-the-project) provides details of how to run the project.
-* [Code logic](./vault-to-external-message-using-aws) provides a detailed understanding of how the sample components work.
+* [Code logic](./Vault-to-External-Messages) provides a detailed understanding of how the sample components work.
