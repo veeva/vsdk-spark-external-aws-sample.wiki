@@ -218,7 +218,7 @@ Messages sent from vault are passed using a POST to the API Gateway `vsdk-spark-
 
 As this is a public endpoint it is necessary to secure it to ensure the incoming request is authorized and has come from Vault. Standard authorization within AWS API Gateways is done within the Request method, however in the case of verifying Spark messages this isn't possible. Spark messages are signed for verification using both the header and body contents for added security whereas request methods can only set up to authorize messages using header values. 
 
-As a result, in this AWS example message verification is carried out when processing the incoming messages `integration request` instead. In AWS messages `integration requests` only contain the message body as standard. As a result it's necessary to explicitly change the passthrough behaviour of the integration to add a mapping template which passes both the body, the method and the header values.
+As a result, in this AWS example message verification is carried out when processing the incoming messages `integration request` instead. In AWS messages `integration requests` only contain the message body as standard. As a result it's necessary to explicitly change the passthrough behaviour of the AWS integration to add a mapping template which passes both the body, the method and the header values.
 
 The following code shows the application/json mapping template used to do this:
 
@@ -235,6 +235,57 @@ The following code shows the application/json mapping template used to do this:
 }
 ```
 
+Once transformed by the mapping template the spark message will be formatted as follows:
+
+```
+{
+    "method": "POST",
+    "body": {
+        "vault_host_name": "sample-spark-vault.vaultdev.com",
+        "vault_name": "Java SDK Spark",
+        "queue_name": "vsdk_aws_queue_sample__c",
+        "enter_queue_timestamp": "2019-02-28T13:38:44Z",
+        "send_attempt": 1,
+        "message_id": "9a751eb1-e9b5-47f5-9ff4-59e7dfe1fdd7",
+        "send_message_timestamp": "2019-02-28T13:38:46.610Z",
+        "message": {
+            "attributes": {
+                "sessionId": "D473B3865C4C56E419ADCA0BD29911310695B...80",
+                "event": "Loan re-quote",
+                "object": "vsdk_loan_approval__c"
+            },
+            "items": [
+                "V1R000000000202"
+            ]
+        }
+    },
+    "headers": {
+        "Accept": "text/html, image/gif, image/jpeg, *; q=.2, */*; q=.2",
+        "Cache-Control": "no-cache",
+        "Content-Type": "application/json; charset=UTF-8",
+        "Host": "12abcdefg2.execute-api.eu-west-2.amazonaws.com",
+        "Pragma": "no-cache",
+        "User-Agent": "Veeva Vault Spark Message Agent",
+        "X-Amzn-Trace-Id": "Root=1-5c77e466-0e47566e958d0534f9df5778",
+        "X-Forwarded-For": "34.567.890.12",
+        "X-Forwarded-Port": "443",
+        "X-Forwarded-Proto": "https",
+        "X-VaultAPI-Signature": "N395jSlIqfY4A5h/w+PYDz1hn/LGC81qyRV...==",
+        "X-VaultAPISignature-CertificateId": "00001",
+        "X-VaultAPISignature-ExecutionId": "a397bede-45cb-4dbf-a7d9-49ad283a3fa8",
+        "X-VaultAPISignature-RequestDateTime": "2019-02-28T13:38:46.613Z",
+        "X-VaultAPISignature-RequestId": "9a751eb1-e9b5-47f5-9ff4-59e7dfe1fdd7",
+        "X-VaultAPISignature-RequestNotAfter": "2019-02-28T13:43:46.613Z",
+        "X-VaultAPISignature-RequestNotBefore": "2019-02-28T13:37:46.613Z",
+        "X-VaultAPISignature-RequestType": "spark_message",
+        "X-VaultAPISignature-URL": "https://12abcdefg2.execute-api.eu-west-2.amazonaws.com/demo/message",
+        "X-VaultAPISignature-VaultId": "12345"
+    }
+}
+```
+
+
+
 The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` is then automatically run to both validate the mapped message and to en-queue it ready for processing.
 
 ### Step 4
@@ -244,9 +295,7 @@ The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` performs a number
 The function starts retrieve the environment variables, which in this  `queueURL` this stores the URL of the SQS inbound messaging queue that the message will be queued on once it has been validated. It then calls the main `exports.handler` method to start the processing.
 
 ```javascript
-
 ...
-
 //
 // Retrieve Environment variables
 //
@@ -257,9 +306,7 @@ const queueURL = process.env.VAULT_SAMPLE_SQS_QUEUE_URL; // e.g. 'https://sqs.us
 //
 exports.handler = async function(event, context, callback) {
   try {
-
 ...
-
 ```
 
 The first processing step is to 
