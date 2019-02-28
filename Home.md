@@ -178,7 +178,7 @@ click **Create API**.
 
 The creation of API Gateway **vsdk-spark-sample-external-queue** is now complete.
 
-### **Vault Connection**
+### **Create Vault Connection**
 
 The *Connection* object is used to create records that define connections between different vaults or between a vault and an external system.
 
