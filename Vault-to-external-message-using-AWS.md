@@ -309,7 +309,7 @@ exports.handler = async function(event, context, callback) {
 
 ##### Retrieve Spark Message
 
-The first processing step is to retrieve the spark messages header and body send through the API gateway for use within the lambda method
+The first processing step is to retrieve the spark messages header and body send through the API gateway for use within the lambda method.
 
 ```javascript
 ... 
@@ -320,10 +320,55 @@ The first processing step is to retrieve the spark messages header and body send
 
 ##### Check Public Key exists locally to validate request against
 
-```javascript
+Its then necessary to check the public key (PEM) file, associated with the signing of the Spark message exists locally. 
 
+Within the AWS lambda function example **vsdkSparkSampleValidateAndEnqueueMessage**, public keys are placed in the folder **PublicKeys**, with **.pem** file extensions, for example:
+
+<img src="/uploads/0595ab76736fc4b92d7609f20cf2e510/2019_02_28_18_10_31_Lambda_Management_Console.png"  label="TriggerDataFlow" width="70%">
+
+The code retrieves certificate id of the public key from the Spark messages that is contained in the header record `X-VaultAPISignature-CertificateId`. 
+
+The javascript file `keymanager.js` contains functionality to manage then calls the method `pemFileExists` which returns a status of success or failure. On failure an error is returned and no further processing is done, otherwise the code proceeds with the validation of the message.
+
+```javascript
+...
+    let certificateId = headers["X-VaultAPISignature-CertificateId"];
+    let pubKeyExists = await keymanager.pemFileExists(certificateId);
+    if(pubKeyExists == false) {
+      let response = {
+      "statusCode": "403",
+      "headers": {
+          "Content-Type": "application/json"
+      },
+      "body": "Invalid Key"
+    };
+    callback(null,response);
+    }
+...
 ```
-TBD
+HERE
+
+```javascript
+    pemFileExists: async function(certificateId) {
+        let fs = require("fs");
+        if(!fs.existsSync(__dirname + '/PublicKeys/' + certificateId + '.pem')) {
+            console.log("PEM file not found");
+            
+            let sessionId = await getSessionId(vaultHostname, vaultIntegrationUser, vaultIntegrationPassword);
+            if(sessionId) {
+                let publicKey = await getPublicKey(sessionId,certificateId,vaultHostname);
+                
+                // Write details of the PEM file to be created to the Cloudwatch logs
+                console.log("Certificate to be added to '/PublicKeys/" + certificateId + ".pem':");
+                console.log(publicKey);
+            }
+            return false;
+        } else {
+            return true; 
+        }
+    }
+```
+
 
 ##### Validate Spark Message
 
