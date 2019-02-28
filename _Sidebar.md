@@ -12,5 +12,10 @@
 ## Vault to External Example
 
 * [Run the Project](../wiki/Run-the-Project)
-1. [Vault to External Messages](../wiki/Vault-to-External-Messages)
-1. [External Spark Message Processing](../wiki/External-Spark-Message-Processing)
+* [Vault to External Messages](../wiki/Vault-to-External-Messages)
+    * [Step 1](../wiki/Vault-to-External-Messages/#step-1)
+    * [Step 2](../wiki/Vault-to-External-Messages/#step-2)
+    * [Step 3](../wiki/Vault-to-External-Messages/#step-3)
+* [External Spark Message Processing](../wiki/External-Spark-Message-Processing)
+    * [Step 4](../wiki/Vault-to-External-Messages/#step-4)
+    * [Step 5](../wiki/Vault-to-External-Messages/#step-5)
