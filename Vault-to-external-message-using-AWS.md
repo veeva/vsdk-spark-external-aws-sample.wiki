@@ -12,7 +12,7 @@ During message processing the external system can then make calls back to Vault 
 
 ### Integration Components
 
-<img src="/uploads/7b30914c305dfb06b9e80d55156b7413/2019_02_25_19_14_45_FlowChart.docx_Word.png"  label="TriggerDataFlow" width="90%">
+<img src="uploads/7b30914c305dfb06b9e80d55156b7413/2019_02_25_19_14_45_FlowChart.docx_Word.png"  label="TriggerDataFlow" width="90%">
 
 ### Step 1
 
@@ -324,7 +324,7 @@ Its then necessary to check the public key (PEM) file, associated with the signi
 
 Within the AWS lambda function example **vsdkSparkSampleValidateAndEnqueueMessage**, public keys are placed in the folder **PublicKeys**, with **.pem** file extensions, for example:
 
-<img src="/uploads/0595ab76736fc4b92d7609f20cf2e510/2019_02_28_18_10_31_Lambda_Management_Console.png"  label="TriggerDataFlow" width="70%">
+<img src="uploads/0595ab76736fc4b92d7609f20cf2e510/2019_02_28_18_10_31_Lambda_Management_Console.png"  label="TriggerDataFlow" width="70%">
 
 The code retrieves certificate id of the public key from the Spark messages that is contained in the header record `X-VaultAPISignature-CertificateId`. 
 
