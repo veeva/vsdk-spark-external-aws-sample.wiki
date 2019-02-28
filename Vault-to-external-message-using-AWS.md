@@ -475,8 +475,19 @@ TBD
 
 ##### Return a response Message
 
-```javascript
+On completion of the lambda function an appropriate message is returned. For `Success` a `200` status code is used. Where the message isn't validated a `Forbidden 403` status code is used
 
+```javascript
+    ...
+    let response = {
+      "statusCode": isValidMessageProm ? "200" : "403",
+      "headers": {
+          "Content-Type": "application/json"
+      },
+      "body": isValidMessageProm ? "Success" : "Forbidden"
+    };
+    callback(null,response);
+    ...
 ```
 TBD
 
