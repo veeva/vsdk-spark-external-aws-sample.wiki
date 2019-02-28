@@ -309,12 +309,42 @@ exports.handler = async function(event, context, callback) {
 
 ##### Retrieve Spark Message
 
-The first processing step is to 
+The first processing step is to retrieve the spark messages header and body send through the API gateway for use within the lambda method
 
+```javascript
+... 
+    let headers = event.headers;
+    let body = event.body;
+...
+```
 
+##### Check Public Key exists locally to validate request against
 
+```javascript
 
+```
+TBD
 
+##### Validate Spark Message
+
+```javascript
+
+```
+TBD
+
+##### Send Message to the SQS inbound queue
+
+```javascript
+
+```
+TBD
+
+##### Return a response Message
+
+```javascript
+
+```
+TBD
 
 ### Step 5
 
