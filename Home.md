@@ -209,17 +209,11 @@ The VPKs need to be deployed to your vault prior to debugging these use cases.
 
 1.  In the vault, log in and navigate to **Admin > Deployment > Inbound Packages** and click **Import**: 
 
-    > Deploy vault components:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-components\vsdk-spark-external-aws-sample-components-1.vpk** file.
+    > Deploy vault components and code:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-components\vsdk-spark-external-aws-sample-components.vpk** file.
 
 2.  From the **Actions** menu, select **Review & Deploy**. Vault displays a list of all components in the package.  
 3.  Review the prompts to deploy the package. You will receive an email when the deployment is complete.
-4.  Repeat steps 1-3 for the vault sample code components:
 
-    > Deploy Message Processor code:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-code.vpk** file.
-
-5.  Repeat steps 1-3 for the remaining vault components:
-
-    > Deploy Message Processor code:  Select the **\deploy-vpk\vault\vsdk-spark-external-aws-sample-components-2.vpk** file.
 
 Once the package has been deployed, you will want to review the configuration and understand the normal behavior so you can observe the effects of the sample trigger code.
 
@@ -252,7 +246,7 @@ A **Queue** needs to be configured to utilize the Spark messaging functionality.
 1.  Log in and navigate to **Admin > Configuration > Queue Setup > Queues** and click **Create**.
 2.  Set the following values:
     *  Check **Author from scratch**.
-    *  For **Label**, enter **AWS Sample Queue**.
+    *  For **Label**, enter **vSDK AWS Queue Sample**.
     *  For **Name**, enter **vsdk_aws_queue_sample**.
     *  For **Queue Type**, select **Outbound**.
 3. Click **Save**
