@@ -471,7 +471,9 @@ TBD
 ```javascript
 
 ```
-TBD
+TBD - HERE
+
+In order to process the message only the body is required. Therefore only this part of the message is sent to the SQS queue.
 
 ##### Return a response Message
 
@@ -489,7 +491,7 @@ On completion of the lambda function an appropriate message is returned. For `Su
     callback(null,response);
     ...
 ```
-TBD
+The validation and en-queuing of the message into the SQS inbound queue is now complete.
 
 ### Step 5
 
