@@ -19,7 +19,7 @@ A user needs to request a loan for an item, which is done within Vault with the 
 
 Subsequent loan approval requests can be made for the same item via a **Loan re-quote** record action.
 
-<img src="/uploads/7aa61f869d382a36fb6bbc6c751a853e/2019_02_25_16_19_59_FlowChart.docx_Word.png"  label="loanapproval" width="70%">
+<img src="uploads/7aa61f869d382a36fb6bbc6c751a853e/2019_02_25_16_19_59_FlowChart.docx_Word.png"  label="loanapproval" width="70%">
 
 ### General Guidelines
 
@@ -262,7 +262,7 @@ A **Queue** needs to be configured to utilize the Spark messaging functionality.
 
 ##### Next, you configure the public key within AWS
 
-<img src="/uploads/ff7a9d407252add56375d5baf32aea7b/2019_02_27_18_31_11_CloudWatch_Management_Console.png"  label="loanapproval" width="90%">
+<img src="uploads/ff7a9d407252add56375d5baf32aea7b/2019_02_27_18_31_11_CloudWatch_Management_Console.png"  label="loanapproval" width="90%">
 
 1.  In the [AWS Lambda console](https://console.aws.amazon.com/lambda/), click the function **vsdkSparkSampleValidateAndEnqueueMessage**.
 2.  At the top of the screen select **Monitoring** which will display a screen showing **CloudWatch metrics at a glance**
