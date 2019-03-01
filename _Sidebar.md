@@ -15,9 +15,9 @@
 
 ### Part 1: New Loan Approval in Vault
 1. [Vault to External Messages](../wiki/Vault-to-External-Messages)
-    * [Step 1](../wiki/Vault-to-External-Messages/#step-1)
-    * [Step 2](../wiki/Vault-to-External-Messages/#step-2)
-    * [Step 3](../wiki/Vault-to-External-Messages/#step-3)
+    * [Step 1 - Create New Loan Approval](../wiki/Vault-to-External-Messages/#step-1---create-new-loan-approval)
+    * [Step 2 - Requote Record Action](../wiki/Vault-to-External-Messages/#step-2---requote-from-aws-finance-record-action)
 2. [External Spark Message Processing](../wiki/External-Spark-Message-Processing)
-    * [Step 4](../wiki/Vault-to-External-Messages/#step-4)
-    * [Step 5](../wiki/Vault-to-External-Messages/#step-5)
+    * [Step 3 - Parse Incoming Vault Message](../wiki/Vault-to-External-Messages/#step-3---parse-incoming-vault-message)
+    * [Step 4 - Validation and AWS Queue](../wiki/Vault-to-External-Messages/#step-4---validation-and-aws-queue)
+    * [Step 5 - AWS Finance Logic](../wiki/Vault-to-External-Messages/#step-5---aws-finance-logic)
