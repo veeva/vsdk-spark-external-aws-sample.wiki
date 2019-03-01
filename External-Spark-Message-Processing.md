@@ -452,13 +452,55 @@ The validation and en-queuing of the message into the SQS inbound queue **vsdk-s
 
 ### Step 5
 
-Messages placed in the SQS inbound queue **vsdk-spark-sample-external-queue** are processed automatically using the lambda function **vsdkSparkSampleProcessMessage**. As with the previous lambda example, this function can be written in a language of your choice. In this sample **Python 3.7** is used as it's good for retrieving queue item and making REST API calls back to Vault.
+Messages placed in the SQS inbound queue **vsdk-spark-sample-external-queue** are processed automatically using the lambda function **vsdkSparkSampleProcessMessage**. As with the previous lambda example, this function can be written in a language of your choice. In this sample **Python 3.7** is used as it's good for retrieving queue item and making REST API calls back to Vault. 
+
+In AWS there are a variety of different ways to handle errors. As such it's recommended to handle errors using your typical approach.
 
 The `lambda_handler` is used as the main program handler. It starts by retrieving the message from the queue. Since the example uses bulk processing to make the integration more efficient, the message can contain multiple record id's. In order to process them together these are added to an array of `batchIds[]`. `vaultUpdateObjectAWSFinanceDetails` is then called to retrieve further details of the **loan approval** record from Vault, to generate a quote and write these details back to Vault.
 
 ```python
+def lambda_handler(event, context):
 
+    # Variables
+    batchIds = []
+    vaultObject = 'vsdk_loan_approval__c'
+
+    # Retrive record from SQS queue entry
+    record = event['Records'][0]
+    messageId = record.get('messageId')
+    print("messageId: " + messageId)
+
+    # Retreive details from the SQS record's message body
+    bodyString = record.get('body')
+    body = json.loads(bodyString)
+    messagecontents = body.get('message')
+    # Attributes
+    attributes = messagecontents.get('attributes')
+    vaultEvent = attributes.get('event')  # i.e. 'External update'
+    vaultSessionId = attributes.get('sessionId')
+
+    # Items
+    messageItems = messagecontents.get('items')
+    for messageItem in messageItems:
+        
+        vaultId = messageItem
+        print("vaultId: " + vaultId)
+
+        # Add the Vault Id currently being processed to the list of 
+        # batch Ids
+        batchIds.append(vaultId)
+        
+    # Update the specified object record via the Vault REST API, to set the 
+    # AWS Finance Quote fields for all the items in the batch
+    processedStatus =  vaultUpdateObjectAWSFinanceDetails(vaultObject, batchIds, vaultEvent, vaultSessionId)
+
+    return {
+        'statusCode': 200,
+        'body': "Function processed"
+    }
+...
 ```
+
 ##### Retrieve additional **loan approval** details from Vault
 
 ```python
@@ -467,11 +509,15 @@ The `lambda_handler` is used as the main program handler. It starts by retrievin
 
 ##### Call Vault REST APIs
 
+```python
+
+```
 
 ##### Generate a Quote
 
+```python
 
-
+```
 
 ##### Write **loan approval quote ** details to Vault
 
