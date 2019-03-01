@@ -2,7 +2,7 @@ Vault Spark is a message queue system that allows developers to use the Vault Ja
 
 ## **Introduction**
 
-The **vsdk-spark-external-aws-sample** project contains an example of how to send a spark messages from a vault to external Amazon Web Services (AWS) SQS queue for processing. The project will step through:
+The **vsdk-spark-external-aws-sample** project contains an example of a Vault to External integration using Spark Messaging that sends messages from a vault to an external Amazon Web Services (AWS) SQS queue for processing. The project will step through:
 
 * Creation of an sample 3rd party AWS Application 
     * Amazon Simple Queue Service (SQS) - store Spark messages in AWS for processing
