@@ -8,7 +8,7 @@ During message processing the external system can then make calls back to Vault 
 
 <img src="uploads/7b30914c305dfb06b9e80d55156b7413/2019_02_25_19_14_45_FlowChart.docx_Word.png"  label="TriggerDataFlow" width="90%">
 
-### Step 3
+### Step 3 - Parse Incoming Vault Message
 
 Messages sent from vault are passed using a POST to the API Gateway **vsdk-spark-sample-external-queue** using the URL gateway specified in the **vsdk_aws_queue_sample_api_gateway** connection.
 
@@ -80,7 +80,7 @@ Once transformed by the mapping template the spark message will be formatted as 
 
 The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` is then automatically run to both validate the mapped message and to en-queue it ready for processing.
 
-### Step 4
+### Step 4 - Validation and Queue in AWS
 
 The lambda function **vsdkSparkSampleValidateAndEnqueueMessage** performs a number of different tasks. In AWS it's possible to code in any one of a number of different programming languages depending on your personal preference. In this sample this step is done using **node.js 8.10** since when used within lambda it has a built in `crypto` library, which means the code can easily be viewed and edited in-line within the **Lambda console**.
 
@@ -450,7 +450,7 @@ On completion of the lambda function an appropriate message is returned. For `Su
 ```
 The validation and en-queuing of the message into the SQS inbound queue **vsdk-spark-sample-external-queue** is now complete.
 
-### Step 5
+### Step 5 - AWS Finance Logic
 
 Messages placed in the SQS inbound queue **vsdk-spark-sample-external-queue** are processed automatically using the lambda function **vsdkSparkSampleProcessMessage**. As with the previous lambda example, this function can be written in a language of your choice. In this sample **Python 3.7** is used as it's good for retrieving queue item and making REST API calls back to Vault. 
 
