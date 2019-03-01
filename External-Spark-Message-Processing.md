@@ -421,11 +421,12 @@ Here is an example of the message body placed on the SQS inbound queue **vsdk-sp
   "message": {
     "attributes": {
       "sessionId": "DCBBEA4800B6004C1CF7A8B1823F...",
-      "event": "Loan re-quote",
+      "event": "trigger 'AFTER_INSERT'",
       "object": "vsdk_loan_approval__c"
     },
     "items": [
-      "V1R000000000202"
+      "V1R000000000204",
+      "V1R000000000205"
     ]
   }
 }
@@ -451,4 +452,32 @@ The validation and en-queuing of the message into the SQS inbound queue **vsdk-s
 
 ### Step 5
 
-TBD
+Messages placed in the SQS inbound queue **vsdk-spark-sample-external-queue** are processed automatically using the lambda function **vsdkSparkSampleProcessMessage**. As with the previous lambda example, this function can be written in a language of your choice. In this sample **Python 3.7** is used as it's good for retrieving queue item and making REST API calls back to Vault.
+
+The `lambda_handler` is used as the main program handler. It starts by retrieving the message from the queue. Since the example uses bulk processing to make the integration more efficient, the message can contain multiple record id's. In order to process them together these are added to an array of `batchIds[]`. `vaultUpdateObjectAWSFinanceDetails` is then called to retrieve further details of the **loan approval** record from Vault, to generate a quote and write these details back to Vault.
+
+```python
+
+```
+##### Retrieve additional **loan approval** details from Vault
+
+```python
+
+```
+
+##### Call Vault REST APIs
+
+
+##### Generate a Quote
+
+
+
+
+##### Write **loan approval quote ** details to Vault
+
+
+```python
+
+```
+
+  
