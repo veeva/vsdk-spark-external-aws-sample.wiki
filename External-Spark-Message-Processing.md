@@ -82,11 +82,11 @@ The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` is then automatic
 
 ### Step 4
 
-The lambda function **vsdkSparkSampleValidateAndEnqueueMessage** performs a number of different tasks. In AWS it's possible to code in any one of a number of different programming languages depending on your personal preference. The step is done using **node.js 8.10** since when used within lambda it has a built in `crypto` library, which means the code can easily be viewed and edited in-line within the `Lambda console`.
+The lambda function **vsdkSparkSampleValidateAndEnqueueMessage** performs a number of different tasks. In AWS it's possible to code in any one of a number of different programming languages depending on your personal preference. In this sample this step is done using **node.js 8.10** since when used within lambda it has a built in `crypto` library, which means the code can easily be viewed and edited in-line within the **Lambda console**.
 
 ##### Retrieve environment variables
 
-The function starts retrieve the environment variables, which in this  `queueURL` this stores the URL of the SQS inbound messaging queue that the message will be queued on once it has been validated. It then calls the main `exports.handler` method to start the processing.
+The function starts retrieve the environment variables, which in this `queueURL` this stores the URL of the SQS inbound messaging queue that the message will be queued on once it has been validated. It then calls the main `exports.handler` method to start the processing.
 
 ```javascript
 ...
@@ -262,14 +262,53 @@ var getPublicKey = async function(sessionId,certId,hostname) {
 ```
 TBD
 
-##### Send Message to the SQS inbound queue
-
 ```javascript
 
 ```
-TBD - HERE
 
-In order to process the message only the body is required. Therefore only this part of the message is sent to the SQS queue.
+##### Send Message to the SQS inbound queue
+
+Providing the message was successfully validated it is then sent to the SQS inbound queue **vsdk-spark-sample-external-queue** using the method `enqueueMessage`. In order to process the message only the `body` is required, therefore only this part of the message is sent to the SQS queue as a method parameter. In addition the `queueURL` is passed to identify the SQS queue based on the environment value set during configuration. 
+
+```javascript
+    ...
+    if (isValidMessageProm) {
+      enqueueMessage(queueURL,body);
+    }
+    ...
+```
+
+The method `enqueueMessage` uses the package 'aws-sdk' to en-queue a new message to an SQS queue. First a service object called `sqs` is created using the method `AWS.SQS`. A message for queuing is then created in the form of a message parameters (`params`) json string. This contains the message body and queue URL. The `body` is converted to a string with the outer brackets removed. For the `queueURL` the full URL is needed to identify the queue. Finally, the sending of the message parameters is done with the method `sqs.sendMessage`.
+
+```javascript
+function enqueueMessage(queueUrl,body)
+...
+{
+  let queueName = queueUrl.split("/")[4];
+  console.log('En-queuing Spark Message to queue "' + queueName + '"');
+
+  let AWS = require('aws-sdk');
+  let queueRegion = queueURL.split(".")[1];
+  AWS.config.update({region: queueRegion});  // e.g. 'us-east-2'
+  // Create an SQS service object
+  let sqs = new AWS.SQS({apiVersion: '2012-11-05'});
+  // Construct the message parameters
+  let bodyString = JSON.stringify(body, null, 2);
+  let params = {
+    DelaySeconds: 10,
+    MessageBody: bodyString,
+    QueueUrl: queueURL
+  };
+
+  sqs.sendMessage(params, function(err, data) {
+    if (err) {
+      console.log("Error", err);
+    } else {
+      console.log("Success", data.MessageId);
+    }
+  });
+}
+```
 
 ##### Return a response Message
 
