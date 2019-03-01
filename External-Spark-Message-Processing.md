@@ -503,6 +503,18 @@ def lambda_handler(event, context):
 
 ##### Retrieve additional **loan approval** details from Vault
 
+In order to facilitate calling the Vault REST APIs a python file called **vault_rest.py** has been included in the project which includes the functions:
+
+1.  `vaultLogin()` - Make the Vault login request, capture session id for the specified username
+    and password
+2.  `vaultPut()` - Make an HTTP PUT request to Vault for single records
+3.  `vaultPutBulk()` - Make an HTTP PUT request to Vault for bulk processing
+4.  `vaultPost()` - HTTP POST request to Vault
+5.  `vaultGet()` - Make an HTTP GET request to Vault
+6.  `apiProcessedStatus()` - Determine whether the REST API call was processed successfully
+
+This is made available in the main lambda handler using `import vault_rest as vr`.
+
 ```python
 
 ```
@@ -519,7 +531,7 @@ def lambda_handler(event, context):
 
 ```
 
-##### Write **loan approval quote ** details to Vault
+##### Write **loan approval quote** details to Vault
 
 
 ```python
