@@ -407,7 +407,31 @@ function enqueueMessage(queueUrl,body)
 }
 ```
 
-##### Return a response Message
+Here is an example of the message body placed on the SQS inbound queue **vsdk-spark-sample-external-queue**.
+
+```
+{
+  "vault_host_name": "sample-spark-vault.vaultdev.com",
+  "vault_name": "Java SDK Spark",
+  "queue_name": "vsdk_aws_queue_sample__c",
+  "enter_queue_timestamp": "2019-03-01T12:15:15Z",
+  "send_attempt": 1,
+  "message_id": "21fce7a3-2bc0-48b6-92ef-d742ac74d980",
+  "send_message_timestamp": "2019-03-01T12:15:18.616Z",
+  "message": {
+    "attributes": {
+      "sessionId": "DCBBEA4800B6004C1CF7A8B1823F...",
+      "event": "Loan re-quote",
+      "object": "vsdk_loan_approval__c"
+    },
+    "items": [
+      "V1R000000000202"
+    ]
+  }
+}
+```
+
+##### Return a response message
 
 On completion of the lambda function an appropriate message is returned. For `Success` a `200` status code is used. Where the message isn't validated a `Forbidden 403` status code is used
 
@@ -423,7 +447,7 @@ On completion of the lambda function an appropriate message is returned. For `Su
     callback(null,response);
     ...
 ```
-The validation and en-queuing of the message into the SQS inbound queue is now complete.
+The validation and en-queuing of the message into the SQS inbound queue **vsdk-spark-sample-external-queue** is now complete.
 
 ### Step 5
 
