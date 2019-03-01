@@ -80,7 +80,7 @@ Once transformed by the mapping template the spark message will be formatted as 
 
 The lambda function `vsdkSparkSampleValidateAndEnqueueMessage` is then automatically run to both validate the mapped message and to en-queue it ready for processing.
 
-### Step 4 - Validation and Queue in AWS
+### Step 4 - Validation and AWS Queue
 
 The lambda function **vsdkSparkSampleValidateAndEnqueueMessage** performs a number of different tasks. In AWS it's possible to code in any one of a number of different programming languages depending on your personal preference. In this sample this step is done using **node.js 8.10** since when used within lambda it has a built in `crypto` library, which means the code can easily be viewed and edited in-line within the **Lambda console**.
 
