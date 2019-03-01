@@ -1,7 +1,7 @@
-To see the project in action, configure the  [debugger](https://developer.veevavault.com/sdk/#Debug_Setup) and set breakpoints or  [deploy](https://developer.veevavault.com/sdk/#Deploy) the code to your vault. Once the project is in debug or deployed to vault, you can run the project.
+To see the project in action, configure the  [debugger](https://developer.veevavault.com/sdk/#Debug_Setup) and set breakpoints or directly run the code that was deployed to your vault in the setup.
 
 There are two parts to this project: 
-* Create a new Loan Approval quote record in vault. This triggers the AWS Finance application to generate a quote and use Vault's REST API's to update the quote details for the AWS Hire Purchase quote record in vault.
+* Create a new Loan Approval quote record in vault. This triggers Vault to send a Spark Message to the AWS Finance application to generate a quote. The AWS application then uses the Vault's REST API's to update the quote details for the AWS Hire Purchase quote record in vault.
 * Get a re-quote for the same record from the previous part by calling the record action **Loan re-quote**. As previously the Vault's REST API's are used by AWS to update the quote details.
 
 ## Part 1
@@ -33,7 +33,7 @@ That completes the first part of the example. The second part will cover using a
 
 ## Part 2
 
-1.  Open the **vSDK AWS Hire Purchase Quote** record created in **part 1**.
+1.  Open the **Loan Approval** record created in **part 1**.
 2.  Click the custom actions menu and select **Requote from AWS Finance**.
 
     <img src="uploads/565490de0d5d36f94b3d2f2b91c74189/2019_02_25_15_38_18_Veeva_Vault_Admin_Loan_Approvals.png"  label="step2" width="90%">
