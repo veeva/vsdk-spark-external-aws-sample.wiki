@@ -257,13 +257,110 @@ var getPublicKey = async function(sessionId,certId,hostname) {
 
 ##### Validate Spark Message
 
-```javascript
+The validation is done in **node.js 3.10** using the `crypto` library by calling the `validate` method, which requires the `` and `` values from the message transformed in the previous step.
 
+```javascript
+...
+const crypto = require('crypto');
+    ...
+    let isValidMessageProm = validate(headers,body);
+    ...
 ```
-TBD
+
+Validation is done in three steps, each of which is called from within the `validate` method.
+
+First or all it's necessary to create a string to sign from the header and body values, using exactly the same rules as within Vault when signing the message. This is done within the `prepareDataToSign` method. 
 
 ```javascript
+function validate(headers,body)
+...
+{
+  // 1.  Prepare string-to-sign format to mimic the way it is
+  //     done in Vault
+  let stringToSign = prepareDataToSign(headers,body);
+  ...
+```
+The rules for creating the string format are:
+1.  All `X-VaultAPISignature-*` headers in the request must be in the following format: 
+    `Lowercase(<HeaderName1>)+":"+Trim(<value>)+"\n"`
+    * Each header name-value pair must be separated by the newline character (`\n`)
+    * Header names must be in lower case
+    * Header name-value pairs must not contain any spaces
+    * Header names must be sorted alphabetically
+2.  The json object in the HTTP body of the request must be raw text
 
+```javascript
+function prepareDataToSign(headers, body)
+...
+{
+  // The string-to-sign shall contain the following data:
+  // - All “X-VaultAPISignature-***” headers in the request in the following format:
+  //   Lowercase(<HeaderName1>)+":"+Trim(<value>)+"\n"
+  //   Lowercase(<HeaderName2>)+":"+Trim(<value>)+"\n"
+  //   Where: 
+  //    - Each header name is in lowercase
+  //    - Each header name and value pairs are separated by the newline character ("\n")
+  //    - Each value must not contain any spaces
+  //    - All the header names are sorted alphabetically
+  // - The raw text of the message json object in the HTTP body must be appended to the 
+  //   header values
+  
+  let headersArray = [];
+  Object.keys(headers).filter(propertyName => {
+    return propertyName.indexOf("X-VaultAPISignature-") === 0;})
+    .sort().forEach(key => {
+    headersArray.push(key.toLowerCase()+":"+headers[key].trim()+"\n");
+  });
+  let stringToSign = headersArray.join("") + JSON.stringify(body);
+  return stringToSign;
+}
+```
+
+Second the public key file `pubKeyPem` associated with the `headers['X-VaultAPI-CertificateID']` value is retrieved.
+
+```javascript
+  ...
+  let fs = require("fs");
+  let publicKeyFilename = headers["X-VaultAPISignature-CertificateId"];
+  let pubKeyPem = fs.readFileSync(__dirname + '/PublicKeys/' + publicKeyFilename + '.pem');
+```
+
+Finally the messages signature which comes from the `headers['X-VaultAPI-Signature']` is validated against the `stringToSign` and the public key file `pubKeyPem` using the method `validateSignUsingCrypto`.
+
+```javascript
+  ...
+  let signature = headers['X-VaultAPI-Signature'];
+  let verified = validateSignUsingCrypto(stringToSign,signature,pubKeyPem);
+  return verified;
+}
+...
+```
+
+`crypto` verifies the `stringToSign` using the public key using `verify`.
+
+```javascript
+function validateSignUsingCrypto(stringToSign,signature,pubKeyPem)
+/**
+ * Validate the string-to-sign using the public key with Crypto
+ * 
+ * :param stringToSign: local string to sign
+ * :param signature: the request signature from Vault
+ * :param pubKeyPem: the Vault public PEM key required for verification
+ * 
+ * :return: verified: true/false whether the request has come from Vault
+ * 
+ */
+{
+  console.log('validateSignUsingCrypto starts');
+  const hashAlgo = 'RSA-SHA256';
+
+  // Verify the string-to-sign against the signature with the public key
+  const verifier = crypto.createVerify(hashAlgo);
+  verifier.update(stringToSign);
+  const verified = verifier.verify(pubKeyPem, signature, 'base64');
+  console.log('validateSignUsingCrypto=' + verified);
+  return verified;
+}
 ```
 
 ##### Send Message to the SQS inbound queue
