@@ -456,7 +456,7 @@ Messages placed in the SQS inbound queue **vsdk-spark-sample-external-queue** ar
 
 In AWS there are a variety of different ways to handle errors. As such it's recommended to handle errors using your typical approach.
 
-The `lambda_handler` is used as the main program handler. It starts by retrieving the message from the queue. Since the example uses bulk processing to make the integration more efficient, the message can contain multiple record id's. In order to process them together these are added to an array of `batchIds[]`. `vaultUpdateObjectAWSFinanceDetails` is then called to retrieve further details of the **loan approval** record from Vault, to generate a quote and write these details back to Vault.
+The `lambda_handler` is used as the main program handler. It starts by retrieving the message from the queue. Since the example uses bulk processing to make the integration more efficient, the message can contain multiple record id's. In order to process them together these are added to an array of `batchIds[]`. `vaultUpdateObjectAWSFinanceDetails` is then called to retrieve further details of the **loan approval** record from Vault, to generate a quote and write these details back to Vault. If a session id was included as a message attribute from when the Spark message was created this will be contained in the value `attributes.get('sessionId')` and will therefore be used to make Vault REST API calls.
 
 ```python
 def lambda_handler(event, context):
@@ -503,7 +503,7 @@ def lambda_handler(event, context):
 
 ##### Retrieve additional **loan approval** details from Vault
 
-In order to facilitate calling the Vault REST APIs a python file called **vault_rest.py** has been included in the project which includes the functions:
+In order to facilitate calling the [Vault REST APIs](https://developer.veevavault.com/docs/#rest-api) a python file called **vault_rest.py** has been included in the project which includes the functions:
 
 1.  `vaultLogin()` - Make the Vault login request, capture session id for the specified username
     and password
@@ -515,27 +515,166 @@ In order to facilitate calling the Vault REST APIs a python file called **vault_
 
 This is made available in the main lambda handler using `import vault_rest as vr`.
 
-```python
-
-```
-
-##### Call Vault REST APIs
+First a vault session id is obtained for which to make REST API calls. If one is passed as a parameter this will be used, otherwise one can be generated using `vr.vaultLogin` which uses the environment variable values `VaultIntegrationUser` and `VaultIntegrationPassword`. Should you plan to use a service account for the integration, this method should be used. A [VQL query](https://developer.veevavault.com/vql/#introduction-to-vault-queries) is then constructed from which to retrieve the additional **loan approval** records from vault for all of the provided batch ids in bulk. Calling `vr.vaultPost` returns the results of the VQL data as a JSON object. 
 
 ```python
+def vaultUpdateObjectAWSFinanceDetails(vaultObject, batchIds, vaultEvent, currVaultSessionId):
+    """
+    Update the AWS Finance Quote Detail fields, where they haven't already been 
+    populated.
+
+    :param vaultObject: the name of Vault Object being updated
+    :param batchIds: array of Vault Objects to be processed
+    :param vaultEvent: event in Vault the message was created from
+    :param currVaultSessionId: the Vault sessionId provided in the Spark message
+
+    :return: processedStatus: Whether the Vault call was successful
+    """
+
+    # Obtain session id from username/password if it isn't provided in the Spark message
+    if not currVaultSessionId:
+        sessionId = vr.vaultLogin(VaultRESTApiBaseUrl, VaultIntegrationUser, VaultIntegrationPassword, VaultClientId)
+    else:
+        sessionId = currVaultSessionId
+    print("sessionId: " + str(sessionId))
+
+    # Retreive the records for the specified batches
+    vqlQuery = "SELECT id, name__v, surname__c, item__c, loan_amount__c, loan_period_months__c, number_of_quotes__c "
+    vqlQuery = vqlQuery + " FROM " + vaultObject
+    vqlQuery = vqlQuery + " WHERE id CONTAINS ("
+    for batchId in batchIds:
+        vqlQuery = vqlQuery + "'" + batchId + "',"
+    vqlQuery = vqlQuery[:-1] + ")"
+    vqlQuery = vqlQuery + " LIMIT " + VaultVQLPageLimit
+    print("vqlQuery : " + vqlQuery)
+
+    restAPIResponseStr = vr.vaultPost(VaultRESTApiBaseUrl + 'query', {'q': vqlQuery}, sessionId, VaultClientId)
+    processedStatus = vr.apiProcessedStatus(restAPIResponseStr, VaultAPIBurstLimitCutoff)
+    response = json.loads(restAPIResponseStr.content)
+    queryData = response.get('data')
 
 ```
 
 ##### Generate a Quote
 
-```python
+A check is made to make sure the VQL query ran successfully and that the [API burst limit](https://developer.veevavault.com/docs/#api-rate-limits) wasn't breached. If so, the JSON data returned from the VQL query will be used to generate an AWS finance quote for each row in the `queryData` record by calling `generateLoanApprovalQuotes`.
 
+In this example [VQL paging](https://developer.veevavault.com/vql/#paginating-results) is used, so should the number of rows return by the query be very big the processing can be done in batches.
+
+```python
+...
+if ((processedStatus != vr.VAULT_REST_API_BURST_BREACH) and (processedStatus != vr.VAULT_REST_API_FAILURE)):
+        hirePurchaseQuotes = generateLoanApprovalQuotes(queryData, vaultEvent)
+        ...
+```
+
+For each record a quote is generated in the function `generateLoanApprovalQuotes`. A json array stored details of these quotes for which each row has the following values populated:
+
+1.  `id` - Vault object id
+2.  `quote_reference_number__c` - Quote reference combining the customers initial, surname, item and datastamp
+3.  `quote_received_date__c` - Date/time when the quote is created
+4.  `interest_rate_annually__c` - Annual interest rate, based on event
+5.  `monthly_payment__c` - Monthly repayment amount
+6.  `total_repayable__c` - Total repayment amount
+7.  `approval_status__c` - Approval status
+8.  `number_of_quotes__c` - Unique quote sequence number per loan approval record
+
+The json array is populated in such a way as to be able to perform a bulk update to vault in the following step.
+
+```python
+    ....
+    # Create a JSON body for the bulk update of the object
+    loanApprovalQuotesJson = []
+
+    # For each row, generate a new quote and add it to a JSON object
+    # for the subsequent bulk update in Vault
+    for row in queryData:
+        
+        # Retreive record values
+        objId = row['id']
+        objForename = row['name__v']
+        objSurname = row['surname__c']
+        objItem = row['item__c'] 
+        objAmount = row['loan_amount__c'] 
+        objPeriod = row['loan_period_months__c'][0]
+        objNumberOfQuotes = row['number_of_quotes__c'] 
+        
+        # Set Loan Approval Quote Details
+        
+        # Calculate the repayable amounts
+        annualInterestPercentage = 15
+        # Give discount for requotes
+        if (vaultEvent == 'Loan re-quote'):
+            annualInterestPercentage = 12
+
+        interestRateAnnual = str(annualInterestPercentage)+'%'
+        periodInYears = int(objPeriod[:2]) // 12
+        currYear = 1
+        totalRepayable = objAmount;
+        while currYear <= periodInYears:
+            totalRepayable = totalRepayable // 100 * (100+annualInterestPercentage)
+            currYear += 1
+        monthlyRepayable = round(totalRepayable // int(objPeriod[:2]))
+        totalRepayable = monthlyRepayable * int(objPeriod[:2])  
+
+        # Get the current timestamp when the batch is run
+        currDate = datetime.datetime.now()
+        quoteDatestamp = currDate.replace(microsecond=0).isoformat() + '.000Z'
+
+        # Create Quote Ref Number using sample format <initial>-<surname><item>-<currDateTime>   
+        quoteRefNo = (objForename[0] + '-' + objSurname + objItem[:3] + currDate.strftime('%Y%m%d%H%M%S')).upper().replace("'","")
+        
+        if not objNumberOfQuotes:
+            numberOfQuotes = 0
+        else:
+            numberOfQuotes = objNumberOfQuotes + 1
+        
+        # Set the approval status
+        approvalStatus = 'approved__c'
+        if objAmount > 100000:
+            approvalStatus = 'rejected__c'
+
+        loanApprovalQuotesJson.append({
+            'id': objId,
+            'quote_reference_number__c': quoteRefNo,
+            'quote_received_date__c': quoteDatestamp,
+            'interest_rate_annually__c' : interestRateAnnual,
+            'monthly_payment__c' : monthlyRepayable,
+            'total_repayable__c' : totalRepayable,
+            'approval_status__c' : approvalStatus,
+            'number_of_quotes__c' : numberOfQuotes
+            
+        })
+   
+    return loanApprovalQuotesJson
+    ....
 ```
 
 ##### Write **loan approval quote** details to Vault
 
+`vaultSetObjectAWSFinanceDetails` is responsible for writing the loan approvals quotes records back to vault.
 
 ```python
-
+processedStatus = vaultSetObjectAWSFinanceDetails(hirePurchaseQuotes, vaultObject, sessionId)
 ```
+
+In `vaultSetObjectAWSFinanceDetails`, `vr.vaultPutBulk` is used to perform a bulk update on the object `vsdk_loan_approval__c`.
+
+```python
+def vaultSetObjectAWSFinanceDetails(loanApprovalQuotes, vaultObject, sessionId):
+    ...
+    # Run the bulk update inserting the AWS quote details
+    url = VaultRESTApiBaseUrl + 'vobjects/' + vaultObject
+    params = {
+        'client_id': VaultClientId
+    }
+
+    restAPIResponseStr = vr.vaultPutBulk(url, params, loanApprovalQuotes, sessionId)
+    processedStatus = vr.apiProcessedStatus(restAPIResponseStr, VaultAPIBurstLimitCutoff)
+    return processedStatus
+    ...
+```
+
+The update is now complete, at which stage the message is automatically removed from the SQS queue.
 
   
