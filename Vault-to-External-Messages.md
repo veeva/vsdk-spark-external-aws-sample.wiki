@@ -10,9 +10,9 @@ For full details on the interfaces and methods used, please review the [Javadocs
 
 <img src="uploads/7b30914c305dfb06b9e80d55156b7413/2019_02_25_19_14_45_FlowChart.docx_Word.png"  label="TriggerDataFlow" width="90%">
 
-### Step 1
+### Step 1 - Create New Loan Approval
 
-When new records are added to the object `Loan approval`, the [vSdkSparkExternalAwsSampleTrigger](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/triggers/vSdkSparkExternalAwsSampleTrigger.java) trigger demonstrates a Vault to External messaging queue. It parses through new inserts to create a `Message` object with details from the record. It also adds the current users `Vault Session Id` to the `Message` which can be used by the external system to make calls back to Vault via the REST API. This `Message` is then added to an outbound vault queue via the `QueueService`.
+When new records are added to the object `Loan Approval`, the [vSdkSparkExternalAwsSampleTrigger](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/triggers/vSdkSparkExternalAwsSampleTrigger.java) trigger demonstrates a Vault to External messaging queue. It parses through new inserts to create a `Message` object with details from the record. It also adds the current user's `Vault Session Id` to the `Message` which can be used by the external system to make calls back to Vault via the REST API. This `Message` is then added to an outbound vault queue via the `QueueService`.
 
 #### Parsing the Incoming Data
 
@@ -63,13 +63,13 @@ public class vSdkAwsQueueSampleTrigger implements RecordTrigger {
 
 Once in the `moveMessagesToQueue` method, the Spark Message is constructed and put into the queue. 
 
-The Queue, Connection and Object parameters passed into the method dictate where Spark Messages will be delivered to. The outbound `vsdk_aws_queue_sample__c` queue is configured to use the `vsdk_aws_queue_sample_api_gateway` connection that is connected to your external AWS finance application.
+The Queue, Connection, and Object parameters passed into the method dictate where Spark Messages will be delivered to. The outbound `vsdk_aws_queue_sample__c` queue is configured to use the `vsdk_aws_queue_sample_api_gateway` connection that is connected to your external AWS finance application.
 
 When a `Message` are added to the `vsdk_aws_queue_sample__c`, they will be forwarded to the queue connections that are defined on the queue; therefore, the messages will be delivered to the AWS systems inbound SQS queue for processing.
 
 The below code shows how to initialize a `Message` and `QueueService` object against the `vsdk_aws_queue_sample__c` outbound queue. The attributes `object`, `event` and `sessionId` are used when processing the message in AWS. 
 
-`sessionId` is a special attribute which represents the current users **Vault Session**, which can be used to make REST API calls back to the Vault from within the target application. This is called using the method `.setAttributeWithToken`. All other attribute are set using the method `.setAttribute`. Up to 10 attributes can be set within a Spark Message.
+The `sessionId` is a special attribute which represents the current users **Vault Session**, which can be used to make REST API calls back to the Vault from within the target application. This is called using the method `setAttributeWithToken`. All other attributes are set using the method `setAttribute` - up to 10 attributes can be set within a Spark Message.
 
 ```java 
     // Move to the Spark Queue AFTER the record has successfully been inserted.
@@ -150,7 +150,7 @@ Should a subsequent error occurs when saving the record change, an 'OPERATION_NO
 
 The Spark Message is now on route from the vault's outbound queue to the external AWS systems inbound SQS queue, via the AWS API Gateway as described in [step 3](#step-3).
 
-### Step 2
+### Step 2 - Requote from AWS Finance Record Action
 
 When the record action is called for an existing `Loan approval` object records, the [vSdkSparkExternalAwsSampleAction](../blob/release/javasdk/src/main/java/com/veeva/vault/custom/actions/vSdkSparkExternalAwsSampleAction.java) action demonstrates a Vault to External messaging queue, as an alternative to the vSdkSparkExternalAwsSampleTrigger trigger demonstrated in [Step 1](#step-1). It parses through record action calls to create a `Message` object with details from the record. 
 
