@@ -33,7 +33,6 @@ There are three main steps to setup this project for use.
 2.  [Create Vault Connection](#create-vault-connection) record in the vault that links it to AWS.
 3.  [Import Vault Packages](#import-vault-packages) to create necessary components and Spark Message Queues.
 4.  [Create Vault Queue](#create-vault-queue) object in the vault for the Spark Messages.
-5.  [Configure Public Key](#configure-public-key) within the lambda function **vsdkSparkSampleValidateAndEnqueueMessage** for message signature verification.
 
 The project contains a vault packages (VPK) in the "deploy-vpk" directory with the necessary Objects, Queues, and Vault Java SDK code. 
 
@@ -48,7 +47,8 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 5.  Add the following **permissions policies** by searching for the policy name and when it appears clicking the check mark next to it: 
     *  **AWSLambdaBasicExecutionRole**
     *  **AWSLambdaSQSQueueExecutionRole**
-    *  **AmazonSQSFullAccess**
+    *  **AmazonS3FullAccess**
+*  **AmazonSQSFullAccess**
 6.  Click **Next: Tags**.
 7.  Click **Next: Review**.
 8.  For **Role Name**, enter **SparkSampleAwsRole**.
@@ -76,6 +76,15 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 8.  With the **vsdk-spark-sample-external-queue** SQS queue selected, select the **Details** tab. 
 9.  Record the **URL** displayed in the **Details** tab, as this will be needed later in configuring AWS in the section [Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**](#create-lambda-function-vsdksparksamplevalidateandenqueuemessage).
 
+#### Create S3 Bucket **vsdk-spark-external-aws-s3-bucket**
+1. In the [Amazon S3 console](https://s3.console.aws.amazon.com/), click **Create Bucket**.
+2. Configure the s3 bucket:
+    *  For **BucketName**, enter **vsdk-spark-external-aws-s3-bucket**.
+    *  For **Region**, choose your Region.
+3. Leave the other configuration settings to their defaults and click **Create Bucket**.
+4. Note down the bucket name as it will be needed for the next step.
+
+
 #### Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**
 
 ##### First, you need to download the project
@@ -85,19 +94,20 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 3.  Set the following values:
     *  Check **Author from scratch**.
     *  For **Name**, enter **vsdkSparkSampleValidateAndEnqueueMessage**.
-    *  For **Runtime**, select **Node.js 8.10**.
+    *  For **Runtime**, select **Java 8(Corretto)**.
     *  For **Role**, select **Choose an existing role**.
     *  For **Existing role**, select **SparkSampleAwsRole** that was created earlier.
 4.  Click **Create function**. 
-5.  Scroll to the **Function code** section and in the **Code entry type** dropdown, select **Upload a .zip file**.
+5.  Scroll to the **Function code** section and in the **Code entry type** dropdown, select **Upload a .zip or .jar file**.
 6.  Click **Upload**. 
-7.  From the sample Maven project **vSDK Spark AWS External Sample project** downloaded in step 1, select the **\aws-lambda-samples\vsdkSparkSampleValidateAndEnqueueMessage.zip** file. 
+7.  From the sample Maven project **vSDK Spark AWS External Sample project** downloaded in step 1, select the **\aws-lambda-samples\vsdk-spark-external-aws-sample-validate-and-enque-message.jar** file. 
 8.  Click **Save**. 
 9.  Scroll down to the **Environment Variables** section and add the following:
     *  **Key:** **VAULT_SAMPLE_SQS_QUEUE_URL**; **Value:** URL for the queue recorded in the section [Create SQS Queue **vsdk-spark-sample-external-queue**](#create-sqs-queue-vsdksparksampleexternalqueue).
     *  **Key:** **VAULT_HOSTNAME**; **Value:** {YourVault}, e.g. your-vault.veeva.com. 
     *  **Key:** **VAULT_USER**; **Value:** Your Vault Integration service account's username. 
     *  **Key:** **VAULT_PASSWORD**; **Value:** Your Vault Integration service account's password. 
+    *. **Key:** **BUCKET_NAME**; **Value:** The name of the bucket you created in the last section.
 10.  Scroll down to the **Basic settings** section and set the **Timeout** to **0 mins** and **20 sec**.
 11.  Click **Save**.
 12.  Click **Functions** in the breadcrumb trial at the top the page to return to the main functions page. 
@@ -105,7 +115,7 @@ The project contains a vault packages (VPK) in the "deploy-vpk" directory with t
 
 #### Create Lambda function **vsdkSparkSampleProcessMessage**
 
-1.  Whilst still in the [AWS Lambda console](https://console.aws.amazon.com/lambda/), click **Create function**.
+1.  Navigate to the [AWS Lambda console](https://console.aws.amazon.com/lambda/), click **Create function**.
 2.  Set the following values:
     *  Check **Author from scratch**.
     *  For **Name**, enter **vsdkSparkSampleProcessMessage**.
@@ -134,47 +144,15 @@ Note: Now this trigger is enabled background processing will be running in your 
 
 #### Create API Gateway **vsdk-spark-sample-external-queue**
 
-1.  Whilst still in the [API Gateway console](https://console.aws.amazon.com/apigateway/), 
+1.  Navigate to the [API Gateway console](https://console.aws.amazon.com/apigateway/), 
 click **Create API**.
-2.  Configure the integration point:
-    *  For **protocal**, choose **REST**.
-    *  For type, choose **New API**.
-    *  For **API name**, enter **vSdkSparkSampleAPIGateway**.
-3.  Select **Create API**.
-4.   Select **Resources** in the navigation pane, open the **Actions** menu, and then choose **Create Resource**. 
-5.  For Resource Name, enter **message**, and then choose **Create Resource**.
-6.  Open **Actions**, and then choose **Create Method**.
-7.  From the drop-down menu under **/message**, choose **POST**, and then choose (click) the check mark.
-8.  Configure the integration point:
-    *  For **Integration type**, choose **Lambda Function**.
-    *  For **Lambda Region**, choose your Region.
-    *  For **Lambda Function**, enter **vsdkSparkSampleValidateAndEnqueueMessage**.
-    *  For **User Default Timeout**, choose (click) the check mark.
-9.  Select **Save**. 
-10.  On the message **Add Permission to Lambda Function** click **OK**.
-11.  Select **Integration Request**.
-12.  Scroll to the bottom of the page and expand **Mapping Templates**.
-13.  Click **Add mapping template**.
-14.  For **Content-Type**, enter **application/json**, and then choose (click) the check mark.
-15.  On the message **Change passthrough behavior**, click **Yes, secure this integration**.
-16.  Paste the following code into the template body.
-    ```
-    {
-        "method": "$context.httpMethod",
-        "body" : $input.json('$'),
-        "headers": {
-            #foreach($param in $input.params().header.keySet())
-            "$param": "$util.escapeJavaScript($input.params().header.get($param))"
-            #if($foreach.hasNext),#end
-            #end
-        }
-    }
-    ```
-17.  Select **Save**. 
-18.  From the **Actions menu**, choose **Deploy API**.
-19.  For Deployment stage, choose **[New Stage]**, and then enter a Stage name **demo**.
-20.  Choose **Deploy**. 
-21.  Record the URL displayed next to **Invoke URL** at the top of the Stage Editor, as this will be needed later in configuring Vault in the step [Create Connection](#create-connection).
+2.  Select the **HTTP API** option and click **Build**.
+3. Create and configure integrations:
+    * Click **Add integration** and choose **Lambda** from the drop-down menu, then choose the **vsdkSparkSampleValidateAndEnqueueMessage** lambda from the **Lambda Function** search box.
+    * For **API name**, enter **vSdkSparkSampleAPIGateway**.
+4. Click **Next** and then select the **POST** option in the Method drop-down and `/message` as the Resource Path,
+5. Click *Next* and then *Next* and *Create* 
+6.  Record the URL displayed next to **Invoke URL** at the top of the Stage Editor, as this will be needed later in configuring Vault in the step [Create Connection](#create-connection).
 
 The creation of API Gateway **vsdk-spark-sample-external-queue** is now complete.
 
@@ -190,7 +168,7 @@ In this use case, we will create Vault to External records to link a *source* va
 2.  Choose the **External** connection type. Select **Continue**.
 3.  Enter **AWS Queue Sample API Gateway** in the **Name** field. 
 4.  Enter **vsdk_aws_queue_sample_api_gateway** in the **API Name** field. 
-5.  Enter your API Gateway Invoke URL in the **URL** field. This will be the value you were asked to record when creating the AWS API Gateway earlier and will look something like `https://12abcdefg2.execute-api.eu-west-2.amazonaws.com/demo`. Important - make sure **/message** is not included at the end of the URL.
+5.  Enter your API Gateway Invoke URL in the **URL** field. This will be the value you were asked to record when creating the AWS API Gateway earlier and will look something like `https://12abcdefg2.execute-api.eu-west-2.amazonaws.com`. Important - make sure **/message** is not included at the end of the URL.
 6.  Select **Save**.
 
 The connection is now ready for use!
@@ -252,31 +230,6 @@ A **Queue** needs to be configured to utilize the Spark messaging functionality.
 3. Click **Save**
 4. On the new Queue, scroll down to the **Queue Connections** section and click **Create**.
 5. Select the **vsdk_aws_queue_sample_api_gateway** and click **Save**.
-
-### **Configure Public Key**
-
-##### First, you create a **loan approval** record to fire a message containing the Vault API Signature's Certificate Id, as this will correspond to the certificate used within the Spark messages
-
-1.  Complete steps 1 to 4 in **part 1** of the page [Run the project](./run-the-project), which creates a **Loan Approval** record which in turn triggers a Spark message to be sent to AWS. Step 5 won't complete since the public key hasn't been set up within AWS to validate the record against.
-2.  Delete the **Loan Approval** record that has just been created.
-
-##### Next, you configure the public key within AWS
-
-<img src="uploads/ff7a9d407252add56375d5baf32aea7b/2019_02_27_18_31_11_CloudWatch_Management_Console.png"  label="loanapproval" width="90%">
-
-1.  In the [AWS Lambda console](https://console.aws.amazon.com/lambda/), click the function **vsdkSparkSampleValidateAndEnqueueMessage**.
-2.  At the top of the screen select **Monitoring** which will display a screen showing **CloudWatch metrics at a glance**
-3.  Click **View logs in CloudWatch**, which will open **CloudWatch Management Console** in a new tab. 
-4.  Click the **Log Stream** with the Last Event Time. 
-5.  Click the **Text** radio button, which will display a screen like the one above.
-6.  Make a note of the **File Name** and copy the **File contents** which are highlighted as this will be needed shortly.
-7.  Return to the **AWS Lambda console** tab and select **Configuration**
-8.  Scroll to the **Function code** section
-9.  In the inline code editor, select the folder **PublicKeys** and while it's highlighted select **File** then **New File** from the menu. 
-10.  Paste the **File contents** copied in step 6, into the newly created **Untitled1** file. 
-11.  Select **File** then **Save As** from the menu, and enter the **File Name** noted in step 6. This must contain the **.pem** extension, e.g. 00001.pem.
-12.  Click **Save**.
-
 
 ## **Next Steps**
 
