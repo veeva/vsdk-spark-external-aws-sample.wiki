@@ -120,7 +120,7 @@ The project contains a Vault Package File (VPK) in the "deploy-vpk" directory wi
  2. Set the following values:
     * Select **Author from scratch**.
     * For **Name**, enter **vsdkSparkSampleProcessMessage**.
-    * For **Runtime**, select **Python 3.7**.
+    * For **Runtime**, select **Python 3.11**.
     * Under the **Change default execution role** drop-down, select **Use an existing role**.
     * For **Existing role**, select **SparkSampleAwsRole** which we created previously.
  3. Click **Create function**.
