@@ -49,6 +49,7 @@ The project contains a Vault Package File (VPK) in the "deploy-vpk" directory wi
    * **AWSLambdaBasicExecutionRole**
    * **AWSLambdaSQSQueueExecutionRole**
    * **AmazonSQSFullAccess**
+   * **AmazonS3FullAccess**
 6. Click **Next**.
 7. For **Role Name**, enter **SparkSampleAwsRole**.
 8. Click **Create role**.
@@ -78,6 +79,15 @@ The project contains a Vault Package File (VPK) in the "deploy-vpk" directory wi
    * Copy the generated policy, navigate back to your SQS Queue, paste the policy into the **Access Policy** field, and click **Save**.
 8. With your newly created SQS queue selected, copy the URL displayed in the **Details** section, as this will be needed later in configuring AWS in the section [Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**](#create-lambda-function-vsdksparksamplevalidateandenqueuemessage).
 
+#### Create S3 Bucket **vsdk-spark-external-aws-s3-bucket**
+1. In the [Amazon S3 console](https://s3.console.aws.amazon.com/), click **Create Bucket**.
+2. Configure the s3 bucket:
+    *  For **BucketName**, enter **vsdk-spark-external-aws-s3-bucket**.
+    *  For **Region**, choose your Region.
+3. Leave the other configuration settings to their defaults and click **Create Bucket**.
+4. Within the S3 bucket, create a folder named **PublicKeys**.
+5. Note down the bucket name as it will be needed for the next step.
+
 #### Create Lambda function **vsdkSparkSampleValidateAndEnqueueMessage**
 
  1. Clone or download the sample Maven project [vSDK Spark AWS External Sample project](https://github.com/veeva/vsdk-spark-external-aws-sample) from GitHub, and save on your local machine.
@@ -99,7 +109,7 @@ The project contains a Vault Package File (VPK) in the "deploy-vpk" directory wi
     * **Key:** **VAULT_HOSTNAME**; **Value:** {YourVault}, e.g. https://your-vault.veeva.com. 
     * **Key:** **VAULT_USER**; **Value:** Your Vault Integration service account's username. 
     * **Key:** **VAULT_PASSWORD**; **Value:** Your Vault Integration service account's password. 
-    * **Key:** **BUCKET_NAME**; **Value:** The name of the bucket you created in the last section.
+    * **Key:** **BUCKET_NAME**; **Value:** The name of the S3 bucket you created in the last section.
 11. In the **General configuration** section of the Configuration tab, set the **Timeout** to **0 mins** and **20 sec**.
 12. Click **Save**.
 13. Click **Functions** in the breadcrumb trial at the top the page to return to the main functions page.
@@ -133,7 +143,7 @@ The project contains a Vault Package File (VPK) in the "deploy-vpk" directory wi
 
 Note: Once this trigger is enabled, background processing will run in your AWS environment and count towards your billable resources. To stop this at any time, simply disable this trigger and press **save**.
 
-#### Create API Gateway **vsdk-spark-sample-external-queue**
+#### Create API Gateway ** vSdkSparkSampleAPIGateway**
 
 1. Navigate to the [API Gateway console](https://console.aws.amazon.com/apigateway/), and click **Create API**.
 2. Select the **HTTP API** option and click **Build**.
@@ -144,7 +154,7 @@ Note: Once this trigger is enabled, background processing will run in your AWS e
 5. Click **Next** and the **Next and Create**.
 6. Record the Invoke URL displayed in the Stages section, as this will be needed later in configuring Vault during the [Create Connection](#create-connection) step.
 
-The creation of API Gateway **vsdk-spark-sample-external-queue** is now complete.
+The creation of API Gateway **vSdkSparkSampleAPIGateway** is now complete.
 
 ### **Create Vault Connection**
 
@@ -159,7 +169,8 @@ In this use case, we will create _External_ records to link a _source_ Vault to 
 3. Enter **AWS Queue Sample API Gateway** in the **Name** field.
 4. Enter **vsdk_aws_queue_sample_api_gateway** in the **API Name** field.
 5. Enter your API Gateway Invoke URL in the **URL** field. This will be the value you were asked to record when creating the AWS API Gateway earlier and will look something like `https://{some-alpha-numeric-string}.execute-api.{region}.amazonaws.com/`. Important: make sure **/message** is not included at the end of the URL.
-6. Select **Save**.
+6. Enter your Vault Integration service account user in the **Authorized Connection User** field.
+7. Select **Save**.
 
 The connection is now ready for use.
 
